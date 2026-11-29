@@ -112,6 +112,10 @@
        legacy layout never flashes before this applies. !important beats the inline
        styles on .navbar-nav (display/gap/align/padding) inside the mobile query only. */
     .ft-navbar-toggler{display:none}
+    /* Desktop nav: the logo link stretches across the bar and squeezed the links,
+       so "Get in Touch" wrapped to two lines between 992px and ~1400px. Links keep
+       their width; the logo box gives way. */
+    @media(min-width:992px){.navbar .navbar-nav{flex-shrink:0}.navbar .navbar-nav a{white-space:nowrap}}
     @media(max-width:991px){
       .navbar .navbar-translate{display:flex;align-items:center;justify-content:space-between;width:100%}
       .ft-navbar-toggler{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;margin-right:20px;background:transparent;border:0;cursor:pointer;position:relative;z-index:1032}
