@@ -1,0 +1,104 @@
+/* Homepage scroll-reveal hero (2026-11-29). Split out of the prototype in
+   _source_files/hero-scroll-reveal/. Beats, driven by assets/js/hero-reveal.js:
+   1 silhouette -> lit frame, 2 green outline traces the train and crackles,
+   3 logo rises over the sky, 4 "Purpose built..." lies flat on the pavement.
+
+   KEEP MATCHED or the outline drifts off the vehicles: the frames are
+   object-fit:cover + centred, and the outline SVG uses viewBox 0 0 1376 768
+   with preserveAspectRatio="xMidYMid slice". Both cover the same box the same way.
+
+   Below 768px, and with prefers-reduced-motion, there is no scroll effect:
+   the stage is a normal block showing the finished frame. */
+
+@font-face {
+  font-family: "Michroma";
+  src: url("../fonts/michroma-latin-400.woff2") format("woff2");
+  font-display: block;
+}
+
+.reveal { position: relative; background: #0b0705; }
+.reveal-track { position: relative; height: 250vh; }
+.reveal-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #0b0705; }
+
+.reveal-frame, .reveal-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reveal-frame img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+.reveal-lit { opacity: 0; will-change: opacity; }
+
+.reveal-fx path { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal-fx .glow path { stroke: #39ff14; stroke-width: 5; }
+.reveal-fx .mid path { stroke: #7dff4d; stroke-width: 2.2; }
+.reveal-fx .core path { stroke: #f2ffe9; stroke-width: 1; }
+.reveal-fx #revealSurge { opacity: 0; }
+
+.reveal-scrim { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 16%, rgba(11,7,5,.62) 0%, rgba(11,7,5,0) 55%); }
+
+.reveal-logo {
+  position: absolute; left: 50%; top: 10%; width: min(62vw, 760px); height: auto;
+  transform: translate(-50%, 26px) scale(.975); opacity: 0;
+  filter: drop-shadow(0 0 18px rgba(57,255,20,.5));
+  will-change: opacity, transform, filter;
+}
+
+/* Pavement lettering. Width, font-size and bottom are set by fit() in the JS. */
+.reveal-ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+  perspective: 300px; perspective-origin: 50% 0%; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 9%);
+}
+.reveal-gshade { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 62% 60% at 50% 60%, rgba(8,5,4,.82) 0%, rgba(8,5,4,.55) 45%, rgba(8,5,4,0) 100%); }
+.reveal-plane {
+  position: absolute; left: 50%; bottom: 3.5%; text-align: center; opacity: 0;
+  transform: translateX(-50%) rotateX(64deg) translateY(170px); transform-origin: 50% 100%;
+  will-change: opacity, transform;
+  visibility: hidden; /* shown once fit() has sized it to the loaded font, so it never jumps */
+}
+.reveal-plane.is-fit { visibility: visible; }
+.reveal-plane p {
+  margin: 0; display: inline-block;
+  font-family: "Michroma", "Eurostile Extended", "Eurostile", sans-serif; font-weight: 400;
+  text-transform: uppercase; white-space: nowrap; line-height: 1.22; letter-spacing: .04em; font-size: 1em;
+  color: transparent;
+}
+.reveal-plane p span { display: inline-block; }
+.reveal-neon {
+  position: relative; -webkit-text-stroke: .05em #fff;
+  filter: drop-shadow(0 0 .03em #fff) drop-shadow(0 0 .12em #eaf6ff) drop-shadow(0 0 .34em rgba(200,230,255,.95)) drop-shadow(0 0 .7em rgba(170,215,255,.55));
+}
+/* the glow smeared across the wet asphalt */
+.reveal-refl {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%) translateY(.5em) scaleY(1.5); transform-origin: 50% 100%;
+  -webkit-text-stroke: .06em #dcefff; filter: blur(.16em); opacity: .42; mix-blend-mode: screen;
+}
+
+.reveal-hint {
+  position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%);
+  color: #f4e9dc; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; opacity: .8; transition: opacity .3s;
+}
+
+/* Navbar logo: hidden while the reveal is on screen (it shows its own logo),
+   faded in once the reveal scrolls out. The reveal-js class is set in <head>
+   so the navbar logo never flashes. Opacity only: no layout change. */
+.reveal-js .navbar .navbar-brand img { opacity: 0; transition: opacity .5s ease; }
+.reveal-js.reveal-past .navbar .navbar-brand img { opacity: 1; }
+.reveal-js:not(.reveal-past) .navbar .navbar-brand { pointer-events: none; }
+
+/* Static version: phones and reduced motion. Normal block at the frame's own
+   aspect ratio, finished state, no sticky scroll. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .reveal-track { height: auto; }
+  .reveal-stage { position: relative; height: auto; aspect-ratio: 1376 / 768; max-height: 100vh; }
+  .reveal-lit, .reveal-scrim, .reveal-gshade, .reveal-plane { opacity: 1; }
+  .reveal-logo { opacity: 1; transform: translate(-50%, 0); filter: drop-shadow(0 0 12px rgba(57,255,20,.42)); }
+  .reveal-plane { transform: translateX(-50%) rotateX(64deg); }
+  .reveal-fx, .reveal-hint { display: none; }
+}
+@media (max-width: 767px) {
+  /* a short stage: keep the image clear of the hamburger row so the sky holds the logo */
+  .reveal { padding-top: 92px; } /* hamburger button ends at 86px */
+}
+
+/* The hero video, moved below the feature cards */
+.hero-video-section { background: #fff; padding: 10px 0 40px; }
+.hero-video { position: relative; max-width: 1110px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b0705; }
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
