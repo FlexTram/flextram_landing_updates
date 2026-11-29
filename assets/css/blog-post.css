@@ -248,6 +248,18 @@
   line-height: 1.6;
   max-width: 420px;
 }
+/* Text links inside the closing CTA box (buttons sit outside the <p>) */
+.post-cta p a {
+  color: #c44323;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.post-cta p a:hover,
+.post-cta p a:focus {
+  color: #a3361d;
+  text-decoration-thickness: 2px;
+}
 
 /* ---- STICKY CTA consolidated into global.css ---- */
 

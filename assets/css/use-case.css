@@ -234,6 +234,18 @@
   line-height: 1.6;
   max-width: 420px;
 }
+/* Text links inside the closing CTA box (buttons sit outside the <p>) */
+.cta-block-text p a {
+  color: #c44323;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.cta-block-text p a:hover,
+.cta-block-text p a:focus {
+  color: #a3361d;
+  text-decoration-thickness: 2px;
+}
 .cta-actions {
   display: flex;
   flex-direction: column;
