@@ -97,7 +97,7 @@
     <div class="bid-hero">
       <p class="eyebrow">For procurement &amp; sourcing teams</p>
       <h1>Request the procurement packet.</h1>
-      <p class="lead">FlexTram supports formal RFP processes and procurement-led sourcing. The packet covers what most procurement teams need to evaluate a tram-system vendor — tailored to your project so you receive what's relevant and not a stack of generic collateral. Tell us about the engagement below and we'll respond within one business day. Coverage spans the <a href="/where-we-operate">United States and Canada</a>. Already have specs in hand and ready to formalize? The <a href="/request-a-bid">bid request form</a> is the next step. Time-pressed? <a href="https://calendly.com/jb-flextram/30min" target="_blank" rel="noopener">Book a 30-min call</a>.</p>
+      <p class="lead">FlexTram supports formal RFP processes and procurement-led sourcing. Tell us who you are and Joseph will send a packet built for your project within one business day, covering the documentation procurement teams ask for when they evaluate a tram-system vendor.</p>
     </div>
 
     <section class="bid-step" style="margin-bottom: 2.5rem;">
@@ -108,9 +108,11 @@
         <li style="position: relative; padding-left: 1.25rem;"><span style="position: absolute; left: 0; color: #c44323;">•</span>Insurance certificate (COI on request)</li>
         <li style="position: relative; padding-left: 1.25rem;"><span style="position: absolute; left: 0; color: #c44323;">•</span>Deployment timeline and mobilization SOPs</li>
         <li style="position: relative; padding-left: 1.25rem;"><span style="position: absolute; left: 0; color: #c44323;">•</span>Operating-model options (rental, lease, turnkey, permanent storage)</li>
+        <li style="position: relative; padding-left: 1.25rem;"><span style="position: absolute; left: 0; color: #c44323;">•</span>W-9 and vendor-registration paperwork</li>
+        <li style="position: relative; padding-left: 1.25rem;"><span style="position: absolute; left: 0; color: #c44323;">•</span>Help completing your vendor questionnaire</li>
         <li style="position: relative; padding-left: 1.25rem;"><span style="position: absolute; left: 0; color: #c44323;">•</span>Reference list (provided after qualification)</li>
       </ul>
-      <p style="font-size: 0.85rem; color: var(--color-text-tertiary); margin-top: 1.25rem; font-style: italic;">Each packet is assembled in response to the project — not a one-size-fits-all download. Expect a response within one business day.</p>
+      <p style="font-size: 0.95rem; margin-top: 1.25rem;">Deployed for Tesla, Amazon, General Motors, NASCAR, Live Nation, and Florida State University, among others.</p>
     </section>
 
     <form class="bid-form" id="procurement-form" data-ajax-submit action="https://formspree.io/f/mvzzoarr" method="POST" accept-charset="UTF-8" name="procurement-packet">
@@ -139,15 +141,15 @@
             <input id="proc-org" type="text" name="organization" required placeholder="Company / institution">
           </div>
           <div class="bid-field">
-            <label for="proc-role">Role / title</label>
+            <label for="proc-role">Role / title <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
             <input id="proc-role" type="text" name="role" placeholder="e.g. Procurement Manager, Director of Operations">
           </div>
         </div>
 
         <div class="bid-field-row">
           <div class="bid-field">
-            <label for="proc-type">Project type <span class="bid-field-required">*</span></label>
-            <select id="proc-type" name="project_type" required>
+            <label for="proc-type">Project type <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <select id="proc-type" name="project_type">
               <option value="">Select…</option>
               <option>Festival / outdoor event</option>
               <option>Stadium / arena</option>
@@ -165,8 +167,8 @@
             </select>
           </div>
           <div class="bid-field">
-            <label for="proc-timeline">Timeline <span class="bid-field-required">*</span></label>
-            <select id="proc-timeline" name="timeline" required>
+            <label for="proc-timeline">Timeline <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <select id="proc-timeline" name="timeline">
               <option value="">Select…</option>
               <option>Active RFP — within 30 days</option>
               <option>Sourcing — 1 to 3 months out</option>
@@ -187,7 +189,16 @@
 
       <p style="font-size: 0.85rem; color: var(--color-text-tertiary); margin-top: 1rem; text-align: center;">Submissions go directly to Joseph Bradley. We don't add you to any list. We don't share your information.</p>
     </form>
-
+    <div class="testimonial-block" style="margin-top: 3rem;">
+      <p class="testimonial-quote">FlexTram has been a tremendous partner in supporting our football gameday parking operations. They are reliable, professional, and consistently deliver a seamless shuttle experience for our guests. They are also easy to work with, provide data-driven solutions that are adaptable to our evolving needs, and play an important role in enhancing the overall gameday experience for our patrons. We truly value their partnership and the level of service they provide.</p>
+      <div class="testimonial-attr">
+        <span class="testimonial-attr-name">Kari Terezakis</span>
+        Executive Vice President, Seminole Boosters &middot; Florida State University
+      </div>
+    </div>
+    <div class="bid-hero" style="margin-top: 2.5rem;">
+      <p class="lead" style="font-size: 1rem;">Already have specs in hand? The <a href="/request-a-bid">bid request form</a> is the next step. Short on time? <a href="https://calendly.com/jb-flextram/30min" target="_blank" rel="noopener">Book a 30-min call</a>. Coverage spans the <a href="/where-we-operate">United States and Canada</a>.</p>
+    </div>
   </main>
 
   <script>
@@ -204,6 +215,13 @@
         });
       }
 
+      // Form start: first interaction with any field (once per page load)
+      if (form) {
+        form.addEventListener('focusin', function onStart() {
+          form.removeEventListener('focusin', onStart);
+          if (typeof gtag === 'function') gtag('event', 'procurement_packet_start', { form_id: 'procurement-form' });
+        });
+      }
       // CTA click tracking (Calendly, /request-a-bid, /where-we-operate)
       document.addEventListener('click', function(e) {
         var link = e.target.closest('a[href*="calendly.com"], a[href="/request-a-bid"], a[href="/where-we-operate"], a[href*="contact-form"]');
