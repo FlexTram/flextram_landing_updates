@@ -772,13 +772,23 @@
       return;
     }
     if (!('IntersectionObserver' in window)) { go.beginElement(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) {
-        io.disconnect();
-        go.beginElement();
+    /* Start the first time it's on screen, then pause whenever it's off screen
+       or the tab is hidden, so 42 SMIL animations don't run in the background. */
+    var started = false, onScreen = false;
+    function sync() {
+      if (onScreen && !document.hidden) {
+        if (!started) { started = true; go.beginElement(); }
+        else svg.unpauseAnimations();
+      } else if (started) {
+        svg.pauseAnimations();
       }
+    }
+    var io = new IntersectionObserver(function (entries) {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      sync();
     }, { threshold: 0.35 });
     io.observe(svg);
+    document.addEventListener('visibilitychange', sync);
   })();
   </script>
 
