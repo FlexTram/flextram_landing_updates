@@ -46,7 +46,8 @@
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 9%);
 }
-.reveal-gshade { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 62% 60% at 50% 60%, rgba(8,5,4,.82) 0%, rgba(8,5,4,.55) 45%, rgba(8,5,4,0) 100%); }
+/* dark patch under the lettering, kept light: just enough contrast against the bright puddles */
+.reveal-gshade { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 62% 60% at 50% 60%, rgba(8,5,4,.45) 0%, rgba(8,5,4,.25) 45%, rgba(8,5,4,0) 100%); }
 .reveal-plane {
   position: absolute; left: 50%; bottom: 3.5%; text-align: center; opacity: 0;
   transform: translateX(-50%) rotateX(64deg) translateY(170px); transform-origin: 50% 100%;
@@ -57,19 +58,18 @@
 .reveal-plane p {
   margin: 0; display: inline-block;
   font-family: "Michroma", "Eurostile Extended", "Eurostile", sans-serif; font-weight: 400;
-  text-transform: uppercase; white-space: nowrap; line-height: 1.22; letter-spacing: .04em; font-size: 1em;
+  text-transform: uppercase; white-space: nowrap; line-height: 1.22; letter-spacing: .06em; font-size: 1em;
   color: transparent;
 }
 .reveal-plane p span { display: inline-block; }
 .reveal-neon {
-  position: relative; -webkit-text-stroke: .05em #fff;
-  filter: drop-shadow(0 0 .03em #fff) drop-shadow(0 0 .12em #eaf6ff) drop-shadow(0 0 .34em rgba(200,230,255,.95)) drop-shadow(0 0 .7em rgba(170,215,255,.55));
+  /* a clean neon tube: thin white stroke, hot white core, one close cool glow.
+     Nothing wider than .06em, so the letter edges stay crisp. */
+  position: relative; -webkit-text-stroke: .032em #fff;
+  filter: drop-shadow(0 0 .012em #fff) drop-shadow(0 0 .06em rgba(195,228,255,.8));
 }
-/* the glow smeared across the wet asphalt */
-.reveal-refl {
-  position: absolute; left: 50%; top: 0; transform: translateX(-50%) translateY(.5em) scaleY(1.5); transform-origin: 50% 100%;
-  -webkit-text-stroke: .06em #dcefff; filter: blur(.16em); opacity: .42; mix-blend-mode: screen;
-}
+/* the blurred reflection copy smeared the lettering; switched off (2026-11-29) */
+.reveal-plane .reveal-refl { display: none; }
 
 .reveal-hint {
   position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%);
