@@ -239,8 +239,8 @@
           <img src="assets/img/hero-reveal/dark-1376.jpg" srcset="assets/img/hero-reveal/dark-768.jpg 768w, assets/img/hero-reveal/dark-1376.jpg 1376w" sizes="max(100vw, 179vh)" width="1376" height="768" fetchpriority="high" alt="A FlexTram tow vehicle pulling two trams, in silhouette against a sunset on wet pavement">
         </picture>
         <picture class="reveal-frame reveal-lit" id="revealLit">
-          <source type="image/webp" srcset="assets/img/hero-reveal/lit-768.webp 768w, assets/img/hero-reveal/lit-1376.webp 1376w" sizes="max(100vw, 179vh)">
-          <img src="assets/img/hero-reveal/lit-1376.jpg" srcset="assets/img/hero-reveal/lit-768.jpg 768w, assets/img/hero-reveal/lit-1376.jpg 1376w" sizes="max(100vw, 179vh)" width="1376" height="768" alt="">
+          <source type="image/webp" srcset="assets/img/hero-reveal/lit-768.webp 768w, assets/img/hero-reveal/lit-1376.webp 1376w" sizes="(max-width: 767px) 100vw, max(100vw, 179vh)">
+          <img src="assets/img/hero-reveal/lit-1376.jpg" srcset="assets/img/hero-reveal/lit-768.jpg 768w, assets/img/hero-reveal/lit-1376.jpg 1376w" sizes="(max-width: 767px) 100vw, max(100vw, 179vh)" width="1376" height="768" alt="">
         </picture>
         <svg class="reveal-fx" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <defs>
@@ -323,7 +323,7 @@
   <div class="hero-video-section">
     <div class="container">
       <div class="hero-video">
-        <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.webp"
+        <video id="heroVideo" muted loop playsinline preload="none" data-poster="assets/img/hero-poster.webp"
         width="960" height="540"
         aria-label="FlexTram micro-mobility vehicle in action at a live event">
         <source data-src="assets/video/hero-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' media="(min-width: 768px)">
@@ -581,7 +581,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.js"></script>
   <script src="assets/js/hero-reveal.js?v=1"></script>
   <script>
-    // Former hero video, now below the feature cards. Sources carry data-src so
+    // Former hero video, now below the feature cards. Sources and poster carry data- so
     // nothing downloads until it nears the viewport (IntersectionObserver, 300px
     // margin, same pattern as the solutions hub loop). The browser still picks
     // among the three <source>s once they are set.
@@ -589,6 +589,7 @@
       var v = document.getElementById('heroVideo');
       if (!v) return;
       function arm() {
+        v.poster = v.getAttribute('data-poster');
         var ss = v.querySelectorAll('source[data-src]');
         for (var i = 0; i < ss.length; i++) { ss[i].src = ss[i].getAttribute('data-src'); ss[i].removeAttribute('data-src'); }
         v.load();
