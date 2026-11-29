@@ -97,7 +97,7 @@
     <div class="bid-hero">
       <p class="eyebrow">For organizations that want to own</p>
       <h1>Apply to purchase FlexTram equipment.</h1>
-      <p class="lead">FlexTram sells equipment to approved organizations. Every purchase goes through a short review first: the vehicles carry our name on every panel, and we stay involved after delivery with operator training, route planning, and service. Tell us about your organization and how the trams will run, and Joseph will respond within one business day. Coverage spans the <a href="/where-we-operate">United States and Canada</a>. Renting or looking for a turnkey plan instead? No approval needed; <a href="/#contact-form">get in touch</a> or <a href="/request-a-bid">request a bid</a>. Buying before December 31? Read <a href="/blog/section-179-venue-transportation-2026">the 2026 tax window</a> first.</p>
+      <p class="lead">FlexTram sells equipment to approved organizations. Every purchase goes through a short review first: the vehicles carry our name on every panel, and we stay involved after delivery with operator training, route planning, and service. Tell us about your organization and how the trams will run, and Joseph will respond within one business day. Coverage spans the <a href="/where-we-operate">United States and Canada</a>. Renting or looking for a turnkey plan instead? No approval needed; <a href="/#contact-form">get in touch</a> or <a href="/request-a-bid">request a bid</a>. Need specs, ADA documentation, or an insurance certificate for your procurement team first? <a href="/procurement-packet">Request the procurement packet</a>. Buying before December 31? Read <a href="/blog/section-179-venue-transportation-2026">the 2026 tax window</a> first.</p>
     </div>
 
     <section class="bid-step" style="margin-bottom: 2.5rem;">
@@ -238,7 +238,7 @@
 
       // CTA click tracking (Calendly, /request-a-bid, /where-we-operate)
       document.addEventListener('click', function(e) {
-        var link = e.target.closest('a[href*="calendly.com"], a[href="/request-a-bid"], a[href="/where-we-operate"], a[href*="contact-form"], a[href*="section-179"]');
+        var link = e.target.closest('a[href*="calendly.com"], a[href="/request-a-bid"], a[href="/where-we-operate"], a[href*="contact-form"], a[href*="section-179"], a[href="/procurement-packet"]');
         if (link && typeof gtag === 'function') {
           var dest = link.getAttribute('href') || '';
           var cta_type = 'other';
@@ -247,6 +247,7 @@
           else if (dest.indexOf('/where-we-operate') > -1) cta_type = 'service_area';
           else if (dest.indexOf('contact-form') > -1) cta_type = 'contact_form';
           else if (dest.indexOf('section-179') > -1) cta_type = 'tax_post';
+          else if (dest.indexOf('/procurement-packet') > -1) cta_type = 'procurement_packet';
           gtag('event', 'cta_click', {
             cta_text: link.textContent.trim(),
             cta_location: 'purchase_inquiry_page',
