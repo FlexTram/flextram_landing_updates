@@ -100,6 +100,13 @@ p, .description, .card-description {
 .features-2 .feature-card .feature-rule { display: block; width: 32px; height: 3px; border-radius: 2px; background: #c44323; margin: 0 0 12px; }
 .features-2 .feature-card .card-category { margin: 0 0 6px; padding: 0; text-align: left; }
 .features-2 .feature-card .card-description { margin: 0; text-align: left; color: rgba(255,255,255,.88); }
+/* Symmetry (3-up rows, 768px+): equal reserved lines per card so rules, headings and descriptions line up. */
+@media (min-width: 768px) {
+  .features-2 .feature-card .card-category { min-height: 2.4em; }
+  .features-2 .feature-card .card-description { min-height: 7em; }
+}
+@media (min-width: 992px) { .features-2 .feature-card .card-description { min-height: 5.25em; } }
+@media (min-width: 1200px) { .features-2 .feature-card .card-description { min-height: 3.5em; } }
 /* Hover zoom (approved 2026-11-29): transform only, off under reduced motion */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .features-2 .feature-card .feature-photo img { transition: transform .9s ease; }

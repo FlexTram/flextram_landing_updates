@@ -116,6 +116,13 @@
     .features-2 .feature-card .feature-rule{display:block;width:32px;height:3px;border-radius:2px;background:#c44323;margin:0 0 12px}
     .features-2 .feature-card .card-category{margin:0 0 6px;padding:0;text-align:left}
     .features-2 .feature-card .card-description{margin:0;text-align:left;color:rgba(255,255,255,.88)}
+    /* Symmetry (3-up rows, 768px+): every card reserves the same number of lines for heading and
+       description (the most any card needs at that width), so the bottom-anchored text blocks are
+       equal height and the rules, headings and descriptions line up across the row. Heading line
+       height is 1.2, description 1.75. */
+    @media(min-width:768px){.features-2 .feature-card .card-category{min-height:2.4em}.features-2 .feature-card .card-description{min-height:7em}}
+    @media(min-width:992px){.features-2 .feature-card .card-description{min-height:5.25em}}
+    @media(min-width:1200px){.features-2 .feature-card .card-description{min-height:3.5em}}
     /* Hover zoom (Joseph approved 2026-11-29): transform only, hover-capable devices, off under reduced motion */
     @media(hover:hover) and (prefers-reduced-motion:no-preference){.features-2 .feature-card .feature-photo img{transition:transform .9s ease}.features-2 .feature-card:hover .feature-photo img{transform:scale(1.03)}}
     @media(max-width:768px){.features-2 .card[data-background="image"]{height:380px}}
