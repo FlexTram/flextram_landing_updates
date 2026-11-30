@@ -66,7 +66,7 @@
       --font-serif: 'Michroma', 'Eurostile Extended', 'Eurostile', sans-serif;
     }
     /* Homepage colours (index.html / hero-reveal.css use these as plain values, no tokens) */
-    .flyer-hero, .flyer-stats { background: #0b0705; color: #fff; }
+    .flyer-hero, .flyer-stats, .flyer-proof { background: #0b0705; color: #fff; }
 
     /* Header over the dark hero, as on the homepage: white logo, light links */
     .nav.flyer-nav { position: absolute; top: 0; left: 0; right: 0; background: transparent; border-bottom: 0; }
@@ -90,25 +90,54 @@
     .flyer-hero .btn-secondary:hover, .flyer-hero .btn-secondary:focus { background: rgba(255,255,255,0.1); }
 
     /* Stats: dark band continuing from the hero */
-    .flyer-stats { padding: 0 0 2.5rem; }
-    .flyer-stats .stats-row { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--page-padding); }
-    .flyer-stats .stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
-    .flyer-stats .stat-num { color: #fff; font-size: clamp(22px, 3vw, 30px); margin-bottom: 8px; }
-    .flyer-stats .stat-label { color: rgba(255,255,255,0.75); font-size: 12px; }
+    .flyer-stats { padding: 1rem 0 3.5rem; }
+    .flyer-stats .stats-row { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--page-padding); gap: 1.5rem 10px; }
+    .flyer-stats .stat { background: none; border: 0; padding: 0.5rem 0; }
+    .flyer-stats .stat-num { color: #fff; font-size: clamp(34px, 4.9vw, 68px); margin-bottom: 10px; white-space: nowrap; }
+    .flyer-stats .stat-label { color: rgba(255,255,255,0.75); font-size: 13px; }
 
     /* Section headings roughly doubled (were 22-28px) */
     .flyer .section-heading { font-size: clamp(24px, 4.6vw, 48px); line-height: 1.2; letter-spacing: 0.01em; }
     .flyer .stat-num { font-weight: 400; }
+    /* Feature cards: the homepage feature cards' short orange rule replaces the
+       pink dot (same values as .features-2 .feature-card .feature-rule in custom.css) */
+    .flyer .pain-card { padding: 1.5rem 1.5rem 1.6rem; }
+    .flyer .feature-rule { display: block; width: 32px; height: 3px; border-radius: 2px; background: #c44323; margin: 0 0 12px; }
+    .flyer .pain-title { font-size: 18px; font-weight: 600; margin-bottom: 0.5rem; }
+    .flyer .pain-desc { font-size: 15px; line-height: 1.6; }
+
     .flyer-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
     .flyer-photos figure { margin: 0; }
     .flyer-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); display: block; }
     .flyer-photos figcaption { font-size: 13px; color: var(--color-text-tertiary); margin-top: 6px; }
-    .flyer-quote { scroll-margin-top: 80px; }
-    .flyer-quote .bid-form { max-width: 680px; }
-    .flyer-quote .bid-submit-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .flyer-quote .bid-submit-note a { color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    /* Testimonial: dark band, photo beside the quote (stacked on phones), left-aligned */
+    .flyer-proof { padding: 4.5rem 0; }
+    .flyer-proof-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--page-padding); display: grid; grid-template-columns: 5fr 6fr; gap: 2.5rem; align-items: center; }
+    .flyer-proof-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 40%; border-radius: var(--radius-lg); display: block; }
+    .flyer-proof .testimonial-block { max-width: none; margin: 0; padding: 0; border: 0; text-align: left; }
+    .flyer-proof .testimonial-block .testimonial-quote { color: #fff; font-style: normal; font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
+    .flyer-proof .testimonial-block .testimonial-quote::before { color: #c44323; margin: 0 0 12px; }
+    .flyer-proof .testimonial-block .testimonial-attr { color: rgba(255,255,255,0.75); }
+    .flyer-proof .testimonial-block .testimonial-attr-name { color: #fff; }
+
+    /* Quote form: heading and reply note on the left, fields on the right */
+    .flyer-quote { scroll-margin-top: 80px; display: grid; grid-template-columns: 4fr 7fr; gap: 2.5rem; align-items: start; }
+    .flyer-quote .section-heading { margin-bottom: 1rem; }
+    .flyer-quote-note { font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+    .flyer-quote-note a { color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .flyer-quote .bid-form { max-width: none; }
+    /* same orange primary as every other CTA (global.css .hero-ctas .btn-primary) */
+    .flyer-quote .bid-submit { font-family: var(--font-sans); font-size: 14px; font-weight: 700; padding: 12px 28px; border-radius: 50px; background: #c44323; color: #fff; border: none; box-shadow: 0 4px 15px rgba(196, 67, 35, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+    .flyer-quote .bid-submit:hover, .flyer-quote .bid-submit:focus { transform: scale(1.05); background: #f33816; box-shadow: 0 6px 20px rgba(196, 67, 35, 0.35); opacity: 1; }
+    /* no dead space after the form: the footer's own top margin is the only gap */
+    .flyer-end { padding-bottom: 0; }
+    .flyer + .site-footer { margin-top: 3.5rem; }
     .flyer-honeypot { display: none; }
     @media (min-width: 769px) { .flyer .pain-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) {
+      .flyer-proof { padding: 3rem 0; }
+      .flyer-proof-inner, .flyer-quote { grid-template-columns: 1fr; gap: 1.75rem; }
+    }
     @media (max-width: 680px) { .flyer-photos { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -139,16 +168,14 @@
     </div>
   </section>
 
-  <main class="page flyer">
+  <main class="flyer">
+  <div class="page">
     <p class="section-label">Key features</p>
     <h2 class="section-heading">Engineered for the places golf carts can't handle.</h2>
     <div class="pain-grid">
-      <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Agile, strong design</h3><div class="pain-desc">Navigate dynamic spaces with confidence. Built for complex environments without compromising the passenger experience.</div></div>
-      <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Reduce liability</h3><div class="pain-desc">Retire the six-seater carts. Fewer drivers and fewer vehicles mean streamlined operations that protect your business.</div></div>
-      <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Create revenue</h3><div class="pain-desc">Brands love the exposure FlexTrams deliver. Every ride becomes a premium branded touchpoint.</div></div>
-      <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Dual independent axles</h3><div class="pain-desc">Two independently turning axles give a tighter turning radius, built for the most crowded venues.</div></div>
-      <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Fully ADA compliant</h3><div class="pain-desc">Everybody needs a ride. Designed so no guest is ever left behind.</div></div>
-      <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Ready at any scale</h3><div class="pain-desc">One tram for a corporate event or a full fleet for a festival weekend, delivered and running on your schedule.</div></div>
+      <div class="pain-card"><span class="feature-rule" aria-hidden="true"></span><h3 class="pain-title">Reduce liability</h3><div class="pain-desc">Retire the six-seater carts. Fewer drivers and fewer vehicles mean streamlined operations that protect your business.</div></div>
+      <div class="pain-card"><span class="feature-rule" aria-hidden="true"></span><h3 class="pain-title">Create revenue</h3><div class="pain-desc">Brands love the exposure FlexTrams deliver. Every ride becomes a premium branded touchpoint.</div></div>
+      <div class="pain-card"><span class="feature-rule" aria-hidden="true"></span><h3 class="pain-title">Ready at any scale</h3><div class="pain-desc">One tram for a corporate event or a full fleet for a festival weekend, delivered and running on your schedule.</div></div>
     </div>
 
     <div class="flyer-photos">
@@ -173,17 +200,30 @@
       <p>Our goal is to become the standard for how guests, staff, and crews move around events and venues. Ask us about our <strong>"Last Link" deployable transit systems</strong>: trams, routes, drivers, and a schedule, planned around your site and run as one system.</p>
     </div>
 
-    <div class="testimonial-block">
-      <p class="testimonial-quote">FlexTram has been a tremendous partner in supporting our football gameday parking operations. They are reliable, professional, and consistently deliver a seamless shuttle experience for our guests. They are also easy to work with, provide data-driven solutions that are adaptable to our evolving needs, and play an important role in enhancing the overall gameday experience for our patrons. We truly value their partnership and the level of service they provide.</p>
-      <div class="testimonial-attr">
-        <span class="testimonial-attr-name">Kari Terezakis</span>
-        Executive Vice President, Seminole Boosters &middot; Florida State University
+  </div>
+
+  <section class="flyer-proof" aria-label="What a client says">
+    <div class="flyer-proof-inner">
+      <div class="flyer-proof-photo">
+        <img src="/assets/img/flyer/hero-fsu-1280.webp" srcset="/assets/img/flyer/hero-fsu-640.webp 640w, /assets/img/flyer/hero-fsu-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 420px" width="1280" height="960" alt="FlexTram trams carrying fans outside a college football stadium" loading="lazy" decoding="async">
+      </div>
+      <div class="testimonial-block">
+        <p class="testimonial-quote">FlexTram has been a tremendous partner in supporting our football gameday parking operations. They are reliable, professional, and consistently deliver a seamless shuttle experience for our guests.</p>
+        <div class="testimonial-attr">
+          <span class="testimonial-attr-name">Kari Terezakis</span>
+          Executive Vice President, Seminole Boosters &middot; Florida State University
+        </div>
       </div>
     </div>
+  </section>
 
+  <div class="page flyer-end">
     <section class="flyer-quote" id="quote" aria-labelledby="quote-heading">
-      <p class="section-label">Request a quote</p>
-      <h2 class="section-heading" id="quote-heading">Let's talk.</h2>
+      <div class="flyer-quote-intro">
+        <p class="section-label">Request a quote</p>
+        <h2 class="section-heading" id="quote-heading">Let's talk.</h2>
+        <p class="flyer-quote-note">Joseph replies within one business day. Prefer to talk? <a href="https://calendly.com/jb-flextram/30min" target="_blank" rel="noopener">Book a 30-min call</a>. Sourcing a large deployment? <a href="/request-a-bid">Request a bid</a>.</p>
+      </div>
       <form class="bid-form" id="flyer-form" data-ajax-submit action="https://formspree.io/f/mqegqoqr" method="POST" accept-charset="UTF-8">
         <input type="hidden" name="_next" value="https://www.flextram.com/flyer-received">
         <input type="hidden" name="_subject" value="Flyer Inquiry — FlexTram.com">
@@ -213,10 +253,10 @@
         </div>
         <div class="bid-submit-row">
           <button type="submit" class="btn-primary bid-submit" data-submit="Sending…">Request a Quote →</button>
-          <p class="bid-submit-note">Joseph replies within one business day. Prefer to talk? <a href="https://calendly.com/jb-flextram/30min" target="_blank" rel="noopener">Book a 30-min call</a>. Sourcing a large deployment? <a href="/request-a-bid">Request a bid</a>.</p>
         </div>
       </form>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">
