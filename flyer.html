@@ -47,15 +47,58 @@
   <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" /></noscript>
-  <link rel="preload" as="image" type="image/webp" href="/assets/img/flyer/hero-fsu-1280.webp" imagesrcset="/assets/img/flyer/hero-fsu-640.webp 640w, /assets/img/flyer/hero-fsu-1280.webp 1280w" imagesizes="(max-width: 640px) 100vw, 1200px" fetchpriority="high" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/michroma-latin-400.woff2" crossorigin />
+  <link rel="preload" as="image" type="image/webp" href="/assets/img/hero-reveal/dark-1376.webp" imagesrcset="/assets/img/hero-reveal/dark-768.webp 768w, /assets/img/hero-reveal/dark-1376.webp 1376w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/global.css" />
   <link rel="stylesheet" href="/assets/css/use-case.css" />
   <!-- bid-request.css: form field styles + the measured font fallbacks -->
   <link rel="stylesheet" href="/assets/css/bid-request.css?v=5" />
+  <!-- hero-reveal.css: loaded only for the homepage's Michroma @font-face; its other
+       rules target homepage-only classes (.reveal*, .navbar) and match nothing here -->
+  <link rel="stylesheet" href="/assets/css/hero-reveal.css?v=3" />
   <style>
-    .flyer .hero-image { object-position: center 40%; }
+    /* Homepage type system (2026-11-30): Michroma display, Montserrat body.
+       Set through the site's own font tokens, so every component follows. */
+    :root {
+      --font-sans: 'Montserrat', Arial, sans-serif;
+      --font-serif: 'Michroma', 'Eurostile Extended', 'Eurostile', sans-serif;
+    }
+    /* Homepage colours (index.html / hero-reveal.css use these as plain values, no tokens) */
+    .flyer-hero, .flyer-stats { background: #0b0705; color: #fff; }
+
+    /* Header over the dark hero, as on the homepage: white logo, light links */
+    .nav.flyer-nav { position: absolute; top: 0; left: 0; right: 0; background: transparent; border-bottom: 0; }
+    .flyer-nav .nav-link { color: rgba(255,255,255,0.85); }
+    .flyer-nav .nav-link:hover, .flyer-nav .nav-link:focus { color: #fff; }
+
+    /* Hero: static homepage frame, text on a gradient for contrast */
+    .flyer-hero { position: relative; overflow: hidden; min-height: min(86vh, 760px); display: flex; align-items: flex-end; }
+    .flyer-hero picture, .flyer-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .flyer-hero-img { object-fit: cover; object-position: 50% 45%; display: block; max-width: none; }
+    .flyer-hero-shade { position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(11,7,5,0.72) 0%, rgba(11,7,5,0) 22%),
+      linear-gradient(0deg, rgba(11,7,5,0.94) 0%, rgba(11,7,5,0.78) 38%, rgba(11,7,5,0.25) 72%, rgba(11,7,5,0.1) 100%); }
+    .flyer-hero .hero { position: relative; width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 120px var(--page-padding) 2.5rem; }
+    .flyer-hero .hero { margin-bottom: 0; }
+    .flyer-hero .eyebrow { color: rgba(255,255,255,0.75); }
+    .flyer-hero .hero h1 { color: #fff; font-size: clamp(28px, 5.4vw, 56px); line-height: 1.15; letter-spacing: 0.01em; }
+    .flyer-hero .hero h1 .h1-sub { display: block; margin-top: 0.5em; font-size: 0.42em; line-height: 1.4; color: rgba(255,255,255,0.82); letter-spacing: 0.04em; }
+    .flyer-hero .hero-sub { color: rgba(255,255,255,0.85); }
+    .flyer-hero .btn-secondary { color: #fff; border-color: rgba(255,255,255,0.55); }
+    .flyer-hero .btn-secondary:hover, .flyer-hero .btn-secondary:focus { background: rgba(255,255,255,0.1); }
+
+    /* Stats: dark band continuing from the hero */
+    .flyer-stats { padding: 0 0 2.5rem; }
+    .flyer-stats .stats-row { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--page-padding); }
+    .flyer-stats .stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .flyer-stats .stat-num { color: #fff; font-size: clamp(22px, 3vw, 30px); margin-bottom: 8px; }
+    .flyer-stats .stat-label { color: rgba(255,255,255,0.75); font-size: 12px; }
+
+    /* Section headings roughly doubled (were 22-28px) */
+    .flyer .section-heading { font-size: clamp(24px, 4.6vw, 48px); line-height: 1.2; letter-spacing: 0.01em; }
+    .flyer .stat-num { font-weight: 400; }
     .flyer-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
     .flyer-photos figure { margin: 0; }
     .flyer-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); display: block; }
@@ -71,31 +114,34 @@
 </head>
 <body>
 
-  <nav class="nav"><a href="/" class="nav-logo"><img src="/assets/img/logo_black_new.png" alt="FlexTram" width="147" height="30" style="height: 30px;"></a><div class="nav-links"><a href="/solutions" class="nav-link">Solutions</a><a href="#quote" class="nav-cta">Request a Quote</a></div></nav>
+  <nav class="nav flyer-nav"><a href="/" class="nav-logo"><img src="/assets/img/logo_white_new.png" alt="FlexTram" width="147" height="30" style="height: 30px; width: auto;"></a><div class="nav-links"><a href="/solutions" class="nav-link">Solutions</a><a href="#quote" class="nav-cta">Request a Quote</a></div></nav>
 
-  <main class="page flyer">
+  <header class="flyer-hero">
     <picture>
-      <source type="image/webp" srcset="/assets/img/flyer/hero-fsu-640.webp 640w, /assets/img/flyer/hero-fsu-1280.webp 1280w" sizes="(max-width: 640px) 100vw, 1200px">
-      <img class="hero-image" src="/assets/img/flyer/hero-fsu-1280.webp" alt="FlexTram trams carrying fans outside a college football stadium" fetchpriority="high" width="1280" height="960">
+      <source type="image/webp" srcset="/assets/img/hero-reveal/dark-768.webp 768w, /assets/img/hero-reveal/dark-1376.webp 1376w" sizes="100vw">
+      <img class="flyer-hero-img" src="/assets/img/hero-reveal/dark-1376.jpg" srcset="/assets/img/hero-reveal/dark-768.jpg 768w, /assets/img/hero-reveal/dark-1376.jpg 1376w" sizes="100vw" alt="FlexTram tram train silhouetted against a sunset on a wet lot" fetchpriority="high" width="1376" height="768">
     </picture>
-
+    <div class="flyer-hero-shade"></div>
     <div class="hero">
       <p class="eyebrow">FlexTram Systems</p>
-      <h1>Built to move.<br><em>Up to 27 riders, one driver.</em></h1>
+      <h1>Built to move.<span class="h1-sub">Up to 27 riders, one driver.</span></h1>
       <p class="hero-sub">Golf carts are for golf. Sprinter vans are for the highway. FlexTram is the onsite tram built for everything in between: parking lots, festival grounds, stadium gates, and campuses too big to walk.</p>
       <div class="hero-ctas"><a href="#quote" class="btn-primary">Request a Quote →</a><a href="https://calendly.com/jb-flextram/30min" class="btn-secondary" target="_blank" rel="noopener">Book a 30-min call</a></div>
     </div>
+  </header>
 
+  <section class="flyer-stats" aria-label="FlexTram at a glance">
     <div class="stats-row">
       <div class="stat"><div class="stat-num">27</div><div class="stat-label">seated riders</div></div>
       <div class="stat"><div class="stat-num">1</div><div class="stat-label">driver per tram</div></div>
       <div class="stat"><div class="stat-num">2</div><div class="stat-label">independently turning axles</div></div>
       <div class="stat"><div class="stat-num">ADA</div><div class="stat-label">compliant, standard</div></div>
     </div>
+  </section>
 
-    <div class="divider"></div>
+  <main class="page flyer">
     <p class="section-label">Key features</p>
-    <h2 class="section-heading">Engineered for the places<br>golf carts can't handle.</h2>
+    <h2 class="section-heading">Engineered for the places golf carts can't handle.</h2>
     <div class="pain-grid">
       <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Agile, strong design</h3><div class="pain-desc">Navigate dynamic spaces with confidence. Built for complex environments without compromising the passenger experience.</div></div>
       <div class="pain-card"><div class="pain-dot"></div><h3 class="pain-title">Reduce liability</h3><div class="pain-desc">Retire the six-seater carts. Fewer drivers and fewer vehicles mean streamlined operations that protect your business.</div></div>
@@ -122,7 +168,7 @@
 
     <div class="divider"></div>
     <p class="section-label">More than a vehicle</p>
-    <h2 class="section-heading">The standard for the last mile<br>at events and venues.</h2>
+    <h2 class="section-heading">The standard for the last mile at events and venues.</h2>
     <div class="solution-block">
       <p>Our goal is to become the standard for how guests, staff, and crews move around events and venues. Ask us about our <strong>"Last Link" deployable transit systems</strong>: trams, routes, drivers, and a schedule, planned around your site and run as one system.</p>
     </div>
