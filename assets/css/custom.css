@@ -82,6 +82,11 @@ p, .description, .card-description {
   min-height: 350px;
 }
 
+/* Phones: trim Paper Kit's 80px top padding under the short static hero (div. outranks [class*="features-"]). */
+@media (max-width: 767px) {
+  div.features-2 { padding-top: 24px; }
+}
+
 /* Feature cards (2026-11-29): photo + bottom-up gradient + bottom-left text.
    Same rules as the inline critical CSS in index.html; keep the two in step. */
 .features-2 .feature-card .feature-photo,

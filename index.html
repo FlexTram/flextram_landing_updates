@@ -104,6 +104,8 @@
     /* Feature cards (2026-11-29): real photos, a bottom-up gradient instead of Paper Kit's
        full-card 56% black layer, text bottom-left. Card size, radius and grid unchanged.
        Mirrored in custom.css; keep the two in step. */
+    /* Phones: Paper Kit gives .features-2 80px top padding, a blank strip under the short static hero. div. outranks its [class*="features-"]. */
+    @media(max-width:767px){div.features-2{padding-top:24px}}
     .features-2 .feature-card .feature-photo,.features-2 .feature-card .feature-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
     .features-2 .feature-card .feature-photo img{object-fit:cover;object-position:50% 50%}
     .features-2 .feature-card .feature-photo--axles img{object-position:35% 65%}
