@@ -106,10 +106,9 @@
     .flyer .pain-title { font-size: 18px; font-weight: 600; margin-bottom: 0.5rem; }
     .flyer .pain-desc { font-size: 15px; line-height: 1.6; }
 
-    .flyer-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
-    .flyer-photos figure { margin: 0; }
-    .flyer-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); display: block; }
-    .flyer-photos figcaption { font-size: 13px; color: var(--color-text-tertiary); margin-top: 6px; }
+    /* One wide photo of a loaded tram (FSU game day, 21:9) */
+    .flyer-photo-wide { margin: 0 0 2rem; }
+    .flyer-photo-wide img { width: 100%; height: auto; aspect-ratio: 1600 / 686; object-fit: cover; border-radius: var(--radius-lg); display: block; }
     /* Testimonial: dark band, photo beside the quote (stacked on phones), left-aligned */
     .flyer-proof { padding: 4.5rem 0; }
     .flyer-proof-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--page-padding); display: grid; grid-template-columns: 5fr 6fr; gap: 2.5rem; align-items: center; }
@@ -138,7 +137,6 @@
       .flyer-proof { padding: 3rem 0; }
       .flyer-proof-inner, .flyer-quote { grid-template-columns: 1fr; gap: 1.75rem; }
     }
-    @media (max-width: 680px) { .flyer-photos { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -178,20 +176,9 @@
       <div class="pain-card"><span class="feature-rule" aria-hidden="true"></span><h3 class="pain-title">Ready at any scale</h3><div class="pain-desc">One tram for a corporate event or a full fleet for a festival weekend, delivered and running on your schedule.</div></div>
     </div>
 
-    <div class="flyer-photos">
-      <figure>
-        <img src="/assets/img/flyer/fleet-vegas-1280.webp" srcset="/assets/img/flyer/fleet-vegas-640.webp 640w, /assets/img/flyer/fleet-vegas-1280.webp 1280w" sizes="(max-width: 680px) 100vw, 400px" width="1280" height="960" alt="FlexTram fleet staged at a Las Vegas event venue" loading="lazy" decoding="async">
-        <figcaption>Venue events</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/img/flyer/festival-deploy-1280.webp" srcset="/assets/img/flyer/festival-deploy-640.webp 640w, /assets/img/flyer/festival-deploy-1280.webp 1280w" sizes="(max-width: 680px) 100vw, 400px" width="1280" height="960" alt="FlexTram trams lined up at a music festival" loading="lazy" decoding="async">
-        <figcaption>Festivals</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/img/flyer/bonnaroo-fleet-1280.webp" srcset="/assets/img/flyer/bonnaroo-fleet-640.webp 640w, /assets/img/flyer/bonnaroo-fleet-1280.webp 1280w" sizes="(max-width: 680px) 100vw, 400px" width="1280" height="960" alt="FlexTram fleet under a staging tent at Bonnaroo" loading="lazy" decoding="async">
-        <figcaption>Fleet scale</figcaption>
-      </figure>
-    </div>
+    <figure class="flyer-photo-wide">
+      <img src="/assets/img/flyer/fsu-riders-1600.webp" srcset="/assets/img/flyer/fsu-riders-800.webp 800w, /assets/img/flyer/fsu-riders-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 912px" width="1600" height="686" alt="A FlexTram train full of fans arriving at a college football stadium on game day" loading="lazy" decoding="async">
+    </figure>
 
     <div class="divider"></div>
     <p class="section-label">More than a vehicle</p>
