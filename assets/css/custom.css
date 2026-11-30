@@ -82,6 +82,25 @@ p, .description, .card-description {
   min-height: 350px;
 }
 
+/* Feature cards (2026-11-29): photo + bottom-up gradient + bottom-left text.
+   Same rules as the inline critical CSS in index.html; keep the two in step. */
+.features-2 .feature-card .feature-photo,
+.features-2 .feature-card .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.features-2 .feature-card .feature-photo img { object-fit: cover; object-position: 50% 50%; }
+.features-2 .feature-card .feature-photo--axles img { object-position: 35% 65%; }
+.features-2 .feature-card .feature-photo--ada img { object-position: 55% 50%; }
+.features-2 .feature-card .feature-photo--agile img { object-position: 80% 50%; }
+.features-2 .feature-card[data-background="image"]:after { background: linear-gradient(to top, rgba(12,10,8,.9) 0%, rgba(12,10,8,.62) 30%, rgba(12,10,8,0) 55%); }
+.features-2 .feature-card[data-background="image"] .card-body { height: 100%; min-height: 0; max-width: none; margin: 0; padding: 24px; position: relative; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; }
+.features-2 .feature-card .feature-rule { display: block; width: 32px; height: 3px; border-radius: 2px; background: #c44323; margin: 0 0 12px; }
+.features-2 .feature-card .card-category { margin: 0 0 6px; padding: 0; text-align: left; }
+.features-2 .feature-card .card-description { margin: 0; text-align: left; color: rgba(255,255,255,.88); }
+/* Hover zoom (approved 2026-11-29): transform only, off under reduced motion */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .features-2 .feature-card .feature-photo img { transition: transform .9s ease; }
+  .features-2 .feature-card:hover .feature-photo img { transform: scale(1.03); }
+}
+
 .navbar .container {
   justify-content: flex-start;
 }

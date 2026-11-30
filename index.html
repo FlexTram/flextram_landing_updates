@@ -101,9 +101,21 @@
     .testimonial-block .testimonial-attr-name{font-weight:700;color:#1a1a18;display:block;margin-bottom:2px}
     @media(max-width:640px){.testimonial-block{margin:56px auto;padding:40px 20px}.testimonial-block .testimonial-quote{font-size:1.15rem;margin-bottom:24px}.testimonial-block .testimonial-quote::before{font-size:2.75rem}}
     .features-2 .card[data-background="image"]{height:400px;background-size:cover;background-position:center;border-radius:12px;margin-bottom:20px;position:relative;overflow:hidden}
-    .features-2 .card[data-background="image"] .card-body{height:100%;padding:40px 20px;position:relative;z-index:2;box-sizing:border-box}
-    .features-2 .card[data-background="image"] .card-icon{padding:30px 0 10px;text-align:center}
-    .features-2 .card[data-background="image"] .card-icon i{display:inline-block;width:105px;height:105px;line-height:105px;border:2px solid #ccc;border-radius:50%;box-sizing:border-box}
+    /* Feature cards (2026-11-29): real photos, a bottom-up gradient instead of Paper Kit's
+       full-card 56% black layer, text bottom-left. Card size, radius and grid unchanged.
+       Mirrored in custom.css; keep the two in step. */
+    .features-2 .feature-card .feature-photo,.features-2 .feature-card .feature-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+    .features-2 .feature-card .feature-photo img{object-fit:cover;object-position:50% 50%}
+    .features-2 .feature-card .feature-photo--axles img{object-position:35% 65%}
+    .features-2 .feature-card .feature-photo--ada img{object-position:55% 50%}
+    .features-2 .feature-card .feature-photo--agile img{object-position:80% 50%}
+    .features-2 .feature-card[data-background="image"]:after{background:linear-gradient(to top,rgba(12,10,8,.9) 0%,rgba(12,10,8,.62) 30%,rgba(12,10,8,0) 55%)}
+    .features-2 .feature-card[data-background="image"] .card-body{height:100%;min-height:0;max-width:none;margin:0;padding:24px;position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left}
+    .features-2 .feature-card .feature-rule{display:block;width:32px;height:3px;border-radius:2px;background:#c44323;margin:0 0 12px}
+    .features-2 .feature-card .card-category{margin:0 0 6px;padding:0;text-align:left}
+    .features-2 .feature-card .card-description{margin:0;text-align:left;color:rgba(255,255,255,.88)}
+    /* Hover zoom (Joseph approved 2026-11-29): transform only, hover-capable devices, off under reduced motion */
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){.features-2 .feature-card .feature-photo img{transition:transform .9s ease}.features-2 .feature-card:hover .feature-photo img{transform:scale(1.03)}}
     @media(max-width:768px){.features-2 .card[data-background="image"]{height:380px}}
     @media(max-width:576px){.features-2 .card[data-background="image"]{height:360px}}
     /* Homepage mobile nav (<=991px): hamburger menu. Desktop (>=992px) keeps the
@@ -279,41 +291,44 @@
       <div class="container">
         <div class="row">
           <div class="col-md-4">
-            <div class="card" data-background="image" style="background-image: url('./assets/img/pic1.JPG')">
+            <div class="card feature-card" data-background="image">
+              <picture class="feature-photo feature-photo--axles">
+                <source media="(max-width: 767px)" type="image/webp" srcset="assets/img/feature-axles-640.webp">
+                <source type="image/webp" srcset="assets/img/feature-axles-640.webp 640w, assets/img/feature-axles-1200.webp 1200w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, calc(100vw - 30px)">
+                <img src="assets/img/feature-axles-640.jpg" srcset="assets/img/feature-axles-640.jpg 640w, assets/img/feature-axles-1200.jpg 1200w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, calc(100vw - 30px)" width="640" height="731" fetchpriority="high" decoding="async" alt="Low-angle view of a FlexTram wheel, axle and suspension on the Bonneville Salt Flats">
+              </picture>
               <div class="card-body">
+                <span class="feature-rule" aria-hidden="true"></span>
                 <h2 class="card-category">Independently Turning Axles</h2>
-                <div class="card-icon">
-                  <i class="nc-icon nc-vector"></i>
-                </div>
                 <p class="card-description">Tighter Turning Radius For Navigating Dynamic Spaces</p>
-                <div class="card-footer">
-                </div>
               </div>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="card" data-background="image" style="background-image: url('./assets/img/pic2.JPG')">
+            <div class="card feature-card" data-background="image">
+              <picture class="feature-photo feature-photo--ada">
+                <source media="(max-width: 767px)" type="image/webp" srcset="assets/img/feature-ada-640.webp">
+                <source type="image/webp" srcset="assets/img/feature-ada-640.webp 640w, assets/img/feature-ada-1200.webp 1200w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, calc(100vw - 30px)">
+                <img src="assets/img/feature-ada-640.jpg" srcset="assets/img/feature-ada-640.jpg 640w, assets/img/feature-ada-1200.jpg 1200w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, calc(100vw - 30px)" width="640" height="480" loading="lazy" decoding="async" alt="The open deck and bench seating inside a FlexTram, parked on a factory floor">
+              </picture>
               <div class="card-body">
+                <span class="feature-rule" aria-hidden="true"></span>
                 <h2 class="card-category">ADA Compliant</h2>
-                <div class="card-icon">
-                  <i class="nc-icon nc-support-17"></i>
-                </div>
                 <p class="card-description">Everybody Needs A Ride</p>
-                <div class="card-footer">
-                </div>
               </div>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="card" data-background="image" style="background-image: url('./assets/img/pic3.JPG')">
+            <div class="card feature-card" data-background="image">
+              <picture class="feature-photo feature-photo--agile">
+                <source media="(max-width: 767px)" type="image/webp" srcset="assets/img/640/hero-convention.webp">
+                <source type="image/webp" srcset="assets/img/640/hero-convention.webp 640w, assets/img/hero-convention.webp 1200w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, calc(100vw - 30px)">
+                <img src="assets/img/640/hero-convention.jpg" srcset="assets/img/640/hero-convention.jpg 640w, assets/img/hero-convention.jpg 1200w" sizes="(min-width: 1200px) 350px, (min-width: 768px) 33vw, calc(100vw - 30px)" width="640" height="480" loading="lazy" decoding="async" alt="A long train of FlexTrams lined up along a city street behind a tow vehicle">
+              </picture>
               <div class="card-body">
+                <span class="feature-rule" aria-hidden="true"></span>
                 <h2 class="card-category">Agile Design</h2>
-                <div class="card-icon">
-                  <i class="nc-icon nc-settings"></i>
-                </div>
                 <p class="card-description"> Navigate dynamic environments with control and confidence</p>
-                <div class="card-footer">
-                </div>
               </div>
             </div>
           </div>
