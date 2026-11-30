@@ -11,7 +11,7 @@
   var lit = $('revealLit'), logo = $('revealLogo'), scrim = $('revealScrim'),
       surge = $('revealSurge'), turb = $('revealTurb'), disp = $('revealDisp'),
       glow = $('revealGlow'), ground = $('revealPlane'), gshade = $('revealGshade'),
-      hint = $('revealHint'), gline = $('revealLine');
+      hint = $('revealHint');
   var paths = stage.querySelectorAll('.reveal-fx path');
   var staticMQ = matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)');
 
@@ -29,7 +29,7 @@
     energy: [0.36, 0.72],  //    crackle builds
     logo: [0.52, 0.78],    // 3. logo rises over the sky
     scrim: [0.48, 0.78],
-    ground: [0.66, 0.90],  // 4. lettering settles on the pavement
+    ground: [0.66, 0.90],  // 4. tagline rises into place over the pavement
     gshade: [0.62, 0.86]
   };
 
@@ -59,7 +59,9 @@
     var g = span(p, T.ground[0], T.ground[1]);
     ground.style.opacity = g.toFixed(3);
     gshade.style.opacity = span(p, T.gshade[0], T.gshade[1]).toFixed(3);
-    ground.style.transform = 'translateX(-50%) rotateX(64deg) translateY(' + (170 * (1 - g)).toFixed(1) + 'px)';
+    // same beat and fade as the tilted version; its 170px slide along the 64deg
+    // plane read as ~75px on screen (170 x cos 64), so the flat slide is 75px
+    ground.style.transform = 'translate(-50%, -50%) translateY(' + (75 * (1 - g)).toFixed(1) + 'px)';
     hint.style.opacity = p > 0.015 ? 0 : 0.8;
     if (pres > 0 && t - last > 95) {
       last = t; seed = seed % 97 + 1;
@@ -84,53 +86,30 @@
   }
   function start() { if (!raf && visible && !staticMQ.matches) raf = requestAnimationFrame(frame); }
 
-  /* Pavement lettering: as wide as the train, centred, its far edge half the
-     logo-to-roof gap below the tires. Everything is measured from the stage box
-     (the viewport, in the sticky version) and the frame's cover scaling. */
-  var rows = gline.querySelectorAll('span');
-  var SIN = Math.sin(64 * Math.PI / 180), COS = Math.cos(64 * Math.PI / 180), D = 300;
+  /* Tagline position. Size is pure CSS (clamp on the width); this only sets the
+     height: centred 80% down the hero, unless that would put the block over the
+     wheels or their nearest reflection, then just below it, and never past the
+     bottom edge. Measured from the stage box and the photo's cover scaling. */
+  var CLEAR = 560; // photo px: the wheels' own reflection in the wet lot ends here
   function fit() {
     var vw = stage.clientWidth, vh = stage.clientHeight;
     if (!vw || !vh) return;
-    if (!ground.parentElement.offsetWidth) return;                       // lettering hidden (phones use the flat tagline)
-    var ls = getComputedStyle(logo);
-    var logoW = parseFloat(ls.width), logoBottom = parseFloat(ls.top) + logoW * 24.3304 / 158.7455;
-    var sc = Math.max(vw / 1376, vh / 768), offY = (vh - 768 * sc) / 2; // where the photo's vehicles land
-    var vehTop = 278 * sc + offY, vehBottom = 498 * sc + offY;
-    var gap = Math.max(20 * Math.min(1, vh / 600), vehTop - logoBottom);
-    // bumper to rear tram; on screens narrower in proportion than the photo the
-    // train itself runs off the edges, so never wider than 94% of the screen
-    var textW = Math.min((1298 - 108) * sc, vw * 0.94);
-    var W = textW;
-    // Size by what the browser actually draws. The old estimate (offsetWidth x
-    // D / (D + depth x sin)) undershot the nearest line by ~17% on 1.6:1 laptop
-    // screens, so "WORLD CLASS VENUES" ran off both edges (fixed 2026-11-29).
-    // Measure the projected row widths with the plane in its final pose, then
-    // put back whatever the scroll loop had written.
-    var savedTransform = ground.style.transform;
-    ground.style.transform = 'translateX(-50%) rotateX(64deg)';
-    for (var i = 0; i < 6; i++) {
-      ground.style.width = W + 'px'; ground.style.fontSize = '40px';
-      ground.style.fontSize = (40 * W / gline.offsetWidth).toFixed(2) + 'px';
-      var vis = 0;
-      for (var j = 0; j < rows.length; j++) vis = Math.max(vis, rows[j].getBoundingClientRect().width);
-      if (!vis) break;
-      W *= textW / vis;
-    }
-    ground.style.transform = savedTransform;
-    var box = ground.parentElement, Hp = ground.offsetHeight;
-    var topRel = vehBottom + gap * 0.5 - (vh - box.offsetHeight);         // far edge of the text, inside the ground box
-    var yb = topRel * (D + Hp * SIN) / D + Hp * COS;                      // plane position that projects there
-    ground.style.bottom = (box.offsetHeight - yb).toFixed(1) + 'px';
+    var box = ground.parentElement;
+    if (!box.offsetWidth) return;                                        // hidden (phones use the flat tagline)
+    var sc = Math.max(vw / 1376, vh / 768), offY = (vh - 768 * sc) / 2; // where the photo lands
+    var h = ground.offsetHeight;
+    var c = Math.max(vh * 0.8, CLEAR * sc + offY + h / 2);
+    c = Math.min(c, vh - h / 2 - Math.max(12, vh * 0.03));
+    ground.style.top = (c - (vh - box.offsetHeight)).toFixed(1) + 'px';
   }
   function refit() {
     fit();
-    if (!document.fonts || document.fonts.check('1em Michroma')) ground.classList.add('is-fit');
+    if (!document.fonts || document.fonts.check('1em Anton')) ground.classList.add('is-fit');
   }
 
   addEventListener('resize', function () { refit(); start(); });
   if (document.fonts && document.fonts.load) {
-    document.fonts.load('1em Michroma').then(refit, refit).then(function () { ground.classList.add('is-fit'); });
+    document.fonts.load('1em Anton').then(refit, refit).then(function () { ground.classList.add('is-fit'); });
   }
   refit();
 

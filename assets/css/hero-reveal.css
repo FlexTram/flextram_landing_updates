@@ -1,7 +1,8 @@
 /* Homepage scroll-reveal hero (2026-11-29). Split out of the prototype in
    _source_files/hero-scroll-reveal/. Beats, driven by assets/js/hero-reveal.js:
    1 silhouette -> lit frame, 2 green outline traces the train and crackles,
-   3 logo rises over the sky, 4 "Purpose built..." lies flat on the pavement.
+   3 logo rises over the sky, 4 "Purpose built..." rises into place over the
+   pavement, flat and facing the viewer (restyled 2026-11-30: Anton, no tilt).
 
    KEEP MATCHED or the outline drifts off the vehicles: the frames are
    object-fit:cover + centred, and the outline SVG uses viewBox 0 0 1376 768
@@ -14,6 +15,14 @@
   font-family: "Michroma";
   src: url("../fonts/michroma-latin-400.woff2") format("woff2");
   font-display: block;
+}
+/* Michroma is no longer used on the homepage (2026-11-30) but stays here: the
+   flyer restyle branch loads this file for it. Anton is the pavement tagline. */
+@font-face {
+  font-family: "Anton";
+  src: url("../fonts/anton-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
 
 .reveal { position: relative; background: #0b0705; }
@@ -39,37 +48,31 @@
   will-change: opacity, transform, filter;
 }
 
-/* Pavement lettering. Width, font-size and bottom are set by fit() in the JS. */
-.reveal-ground {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
-  perspective: 300px; perspective-origin: 50% 0%; pointer-events: none; overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 9%);
-}
-/* dark patch under the lettering, kept light: just enough contrast against the bright puddles */
-.reveal-gshade { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 62% 60% at 50% 60%, rgba(8,5,4,.45) 0%, rgba(8,5,4,.25) 45%, rgba(8,5,4,0) 100%); }
+/* Pavement tagline (2026-11-30): flat Anton in two sizes, facing the viewer.
+   Sizes come from a mockup at a 1200px-wide hero (34px / 104px, 24px gap) and
+   scale with the width. The vertical position is set by fit() in the JS:
+   80% down the hero, pushed lower if that would cover the wheels' reflection.
+   .reveal-ground is the scrim: the bottom 43% of the hero, above the image,
+   below the text. */
+.reveal-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 43%; pointer-events: none; }
+.reveal-gshade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(11,7,5,0) 0%, rgba(11,7,5,.4) 100%); }
 .reveal-plane {
-  position: absolute; left: 50%; bottom: 3.5%; text-align: center; opacity: 0;
-  transform: translateX(-50%) rotateX(64deg) translateY(170px); transform-origin: 50% 100%;
+  position: absolute; left: 50%; top: 53.5%; /* 80% of the hero; fit() refines it */
+  text-align: center; opacity: 0;
+  transform: translate(-50%, -50%) translateY(75px);
   will-change: opacity, transform;
-  visibility: hidden; /* shown once fit() has sized it to the loaded font, so it never jumps */
+  visibility: hidden; /* shown once Anton has loaded, so the swap is never seen */
 }
 .reveal-plane.is-fit { visibility: visible; }
-.reveal-plane p {
-  margin: 0; display: inline-block;
-  font-family: "Michroma", "Eurostile Extended", "Eurostile", sans-serif; font-weight: 400;
-  text-transform: uppercase; white-space: nowrap; line-height: 1.22; letter-spacing: .06em; font-size: 1em;
-  color: transparent;
+.reveal-line, .reveal-tagline {
+  margin: 0; font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400;
+  text-transform: uppercase; text-align: center; white-space: nowrap; line-height: 1;
+  color: #F4E9DC;
 }
-.reveal-plane p span { display: inline-block; }
-.reveal-neon {
-  /* a clean neon tube: thin white stroke, hot white core, one close cool glow.
-     Nothing wider than .06em, so the letter edges stay crisp. */
-  position: relative; -webkit-text-stroke: .032em #fff;
-  filter: drop-shadow(0 0 .012em #fff) drop-shadow(0 0 .06em rgba(195,228,255,.8));
-}
-/* the blurred reflection copy smeared the lettering; switched off (2026-11-29) */
-.reveal-plane .reveal-refl { display: none; }
+.reveal-l1, .reveal-l2 { display: block; }
+/* letter-spacing also trails the last letter; the matching left padding keeps the words centred */
+.reveal-l1 { font-size: clamp(12px, 2.8vw, 46px); letter-spacing: .5em; padding-left: .5em; }
+.reveal-l2 { font-size: clamp(28px, 8.7vw, 140px); letter-spacing: .06em; padding-left: .06em; margin-top: clamp(8px, 2vw, 32px); }
 
 .reveal-hint {
   position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%);
@@ -93,7 +96,7 @@
   .reveal-stage { position: relative; height: auto; aspect-ratio: 1376 / 768; max-height: 100vh; }
   .reveal-lit, .reveal-scrim, .reveal-gshade, .reveal-plane { opacity: 1; }
   .reveal-logo { opacity: 1; transform: translate(-50%, 0); filter: drop-shadow(0 0 12px rgba(57,255,20,.42)); }
-  .reveal-plane { transform: translateX(-50%) rotateX(64deg); }
+  .reveal-plane { transform: translate(-50%, -50%); }
   .reveal-fx, .reveal-hint { display: none; }
 }
 @media (max-width: 767px) {
@@ -110,14 +113,10 @@
   .navbar .navbar-nav { padding-top: 80px !important; }
   .reveal-logo, .reveal-scrim, .reveal-ground { display: none; }
   .reveal-tagline {
-    display: block; margin: 0; padding: 18px 16px 0; box-sizing: content-box;
-    height: 3em; /* two lines at line-height 1.5; fixed so the font arriving can't shift the page */
-    font-family: "Michroma", "Eurostile Extended", "Eurostile", sans-serif; font-weight: 400;
-    font-size: clamp(13px, 4.4vw, 22px); line-height: 1.5; letter-spacing: .14em;
-    text-transform: uppercase; text-align: center; white-space: nowrap; overflow: hidden;
-    color: transparent; -webkit-text-stroke: .055em #fff;
-    filter: drop-shadow(0 0 .012em #fff) drop-shadow(0 0 .06em rgba(195,228,255,.8));
-    padding-bottom: 20px; background: #0b0705;
+    display: block; padding: 18px 12px 20px; box-sizing: content-box; overflow: hidden;
+    /* fixed to the two lines and the gap, so Anton arriving can't shift the page */
+    height: calc(clamp(12px, 2.8vw, 46px) + clamp(8px, 2vw, 32px) + clamp(28px, 8.7vw, 140px));
+    background: #0b0705;
   }
 }
 
