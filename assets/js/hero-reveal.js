@@ -92,6 +92,7 @@
   function fit() {
     var vw = stage.clientWidth, vh = stage.clientHeight;
     if (!vw || !vh) return;
+    if (!ground.parentElement.offsetWidth) return;                       // lettering hidden (phones use the flat tagline)
     var ls = getComputedStyle(logo);
     var logoW = parseFloat(ls.width), logoBottom = parseFloat(ls.top) + logoW * 24.3304 / 158.7455;
     var sc = Math.max(vw / 1376, vh / 768), offY = (vh - 768 * sc) / 2; // where the photo's vehicles land

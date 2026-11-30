@@ -83,6 +83,9 @@
 .reveal-js.reveal-past .navbar .navbar-brand img { opacity: 1; }
 .reveal-js:not(.reveal-past) .navbar .navbar-brand { pointer-events: none; }
 
+/* Flat tagline, phones only (shown in the max-width:767px block below) */
+.reveal-tagline { display: none; }
+
 /* Static version: phones and reduced motion. Normal block at the frame's own
    aspect ratio, finished state, no sticky scroll. */
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
@@ -94,8 +97,28 @@
   .reveal-fx, .reveal-hint { display: none; }
 }
 @media (max-width: 767px) {
-  /* a short stage: keep the image clear of the hamburger row so the sky holds the logo */
-  .reveal { padding-top: 92px; } /* hamburger button ends at 86px */
+  /* Phones (2026-11-29 redesign): the FlexTram logo moves into a slim 64px header
+     band beside the menu button, the photo shows just the lit train, and the
+     pavement lettering becomes a flat line under the photo. */
+  .reveal { padding-top: 64px; }
+  .navbar.navbar-absolute { padding: 10px 0; }
+  .navbar .navbar-translate { min-height: 44px; }
+  .navbar .navbar-brand { padding: 0; margin: 0; position: relative; z-index: 1033; }
+  .navbar .navbar-brand img { width: 128px; max-width: none; height: auto; }
+  .reveal-js .navbar .navbar-brand img { opacity: 1; }
+  .reveal-js:not(.reveal-past) .navbar .navbar-brand { pointer-events: auto; }
+  .navbar .navbar-nav { padding-top: 80px !important; }
+  .reveal-logo, .reveal-scrim, .reveal-ground { display: none; }
+  .reveal-tagline {
+    display: block; margin: 0; padding: 18px 16px 0; box-sizing: content-box;
+    height: 3em; /* two lines at line-height 1.5; fixed so the font arriving can't shift the page */
+    font-family: "Michroma", "Eurostile Extended", "Eurostile", sans-serif; font-weight: 400;
+    font-size: clamp(13px, 4.4vw, 22px); line-height: 1.5; letter-spacing: .14em;
+    text-transform: uppercase; text-align: center; white-space: nowrap; overflow: hidden;
+    color: transparent; -webkit-text-stroke: .055em #fff;
+    filter: drop-shadow(0 0 .012em #fff) drop-shadow(0 0 .06em rgba(195,228,255,.8));
+    padding-bottom: 20px; background: #0b0705;
+  }
 }
 
 /* The hero video, moved below the feature cards */
