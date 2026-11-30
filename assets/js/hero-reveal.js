@@ -97,19 +97,26 @@
     var sc = Math.max(vw / 1376, vh / 768), offY = (vh - 768 * sc) / 2; // where the photo's vehicles land
     var vehTop = 278 * sc + offY, vehBottom = 498 * sc + offY;
     var gap = Math.max(20 * Math.min(1, vh / 600), vehTop - logoBottom);
-    var textW = (1298 - 108) * sc;                                       // bumper to rear tram
+    // bumper to rear tram; on screens narrower in proportion than the photo the
+    // train itself runs off the edges, so never wider than 94% of the screen
+    var textW = Math.min((1298 - 108) * sc, vw * 0.94);
     var W = textW;
-    for (var i = 0; i < 5; i++) {
+    // Size by what the browser actually draws. The old estimate (offsetWidth x
+    // D / (D + depth x sin)) undershot the nearest line by ~17% on 1.6:1 laptop
+    // screens, so "WORLD CLASS VENUES" ran off both edges (fixed 2026-11-29).
+    // Measure the projected row widths with the plane in its final pose, then
+    // put back whatever the scroll loop had written.
+    var savedTransform = ground.style.transform;
+    ground.style.transform = 'translateX(-50%) rotateX(64deg)';
+    for (var i = 0; i < 6; i++) {
       ground.style.width = W + 'px'; ground.style.fontSize = '40px';
       ground.style.fontSize = (40 * W / gline.offsetWidth).toFixed(2) + 'px';
-      // perspective shrinks the rows further up the plane; find the widest as seen on screen
-      var H = ground.offsetHeight, vis = 0;
-      for (var j = 0; j < rows.length; j++) {
-        var r = rows[j];
-        vis = Math.max(vis, r.offsetWidth * D / (D + (H - (r.offsetTop + r.offsetHeight / 2)) * SIN));
-      }
+      var vis = 0;
+      for (var j = 0; j < rows.length; j++) vis = Math.max(vis, rows[j].getBoundingClientRect().width);
+      if (!vis) break;
       W *= textW / vis;
     }
+    ground.style.transform = savedTransform;
     var box = ground.parentElement, Hp = ground.offsetHeight;
     var topRel = vehBottom + gap * 0.5 - (vh - box.offsetHeight);         // far edge of the text, inside the ground box
     var yb = topRel * (D + Hp * SIN) / D + Hp * COS;                      // plane position that projects there
