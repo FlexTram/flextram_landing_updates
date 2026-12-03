@@ -834,6 +834,10 @@
     /* Footer links on small phones: centred rows that wrap evenly (paper-kit gives them an 85px line-height). */
     @media (max-width:400px){.footer .footer-nav{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px;line-height:44px;padding:12px 12px 0;}.footer .footer-nav a{margin-left:0 !important;}}
     @media (max-width:360px){.footer .footer-nav{column-gap:12px;padding:12px 8px 0;}.footer .footer-nav a{font-size:13px !important;}}
+    /* Six footer links: two even rows of three on phones, never one link alone. */
+    @media (max-width:575px){.footer .footer-nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;column-gap:28px;line-height:44px;padding:12px 12px 0;}.footer .footer-nav a{margin-left:0 !important;text-align:center;}.footer .credits{width:100%;line-height:18px;}.footer .copyright{display:block;font-size:12px;line-height:18px;margin:12px 0 20px;padding:0 20px;text-align:center;}}
+    /* Name and Email stack on phones: give Email the same gap Message has. */
+    @media (max-width:767px){#contact-form .row > .col-md-6 + .col-md-6{margin-top:20px;}}
   </style>
   <div id="calc-toast" class="calc-toast" role="dialog" aria-label="Buy or rent a FlexTram" aria-hidden="true">
     <button type="button" class="calc-toast-close" aria-label="Dismiss">&times;</button>
