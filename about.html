@@ -35,6 +35,20 @@
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="assets/css/global.css" />
   <link rel="stylesheet" href="assets/css/use-case.css" />
+  <style>
+    /* About-page layout (2026-12-02): 3x2 specs, model cards, paired testimonials */
+    @media (min-width: 681px) { .specs-grid--about { grid-template-columns: repeat(3, 1fr); } }
+    .spec-note { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--color-text-secondary); margin-top: 4px; }
+    .models-grid { margin-bottom: 1rem; }
+    .models-grid .pain-title { font-size: 15px; }
+    .models-grid .pain-desc { font-size: 13px; }
+    .about-quotes { margin: 56px 0; display: grid; gap: 24px; }
+    .about-quotes .testimonial-block { margin: 0; padding: 32px 24px; max-width: none; }
+    .about-quotes .testimonial-block .testimonial-quote { font-size: 1.05rem; margin-bottom: 20px; }
+    .about-quotes .testimonial-block .testimonial-quote::before { font-size: 2.5rem; margin-bottom: 8px; }
+    .about-quotes .testimonial-block .testimonial-attr { font-size: 0.875rem; }
+    @media (min-width: 900px) { .about-quotes { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+  </style>
   
   <meta name="keywords" content="about FlexTram, FlexTram company, FlexTrolley, Flex Tram, who makes FlexTram, onsite transportation company, event tram company, venue shuttle company, micro-mobility tram, festival tram rental, stadium parking shuttle">
 
@@ -114,7 +128,7 @@
       "name": "When was FlexTram founded?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FlexTram was founded in 2019 and began commercial deployments in 2021 and 2022."
+        "text": "FlexTram was founded in 2019 and has been deploying commercially since 2021."
       }
     },
     {
@@ -157,44 +171,49 @@
 
     <div class="hero">
       <p class="eyebrow">About FlexTram</p>
-      <h1>We build transit for the places cars can&rsquo;t go.</h1>
-      <p class="hero-sub">FlexTram (also known as FlexTrolley) builds onsite trams and runs them as a real transit system inside a property: the parking lot to the gate, the campsite to the stage, one building to the next. We were founded in 2019 and have been deploying commercially since 2021.</p>
+      <h1>We move people across big properties, from the parking lot to the front door.</h1>
+      <p class="hero-sub">We&rsquo;re FlexTram, also known as FlexTrolley. We build onsite trams and run them as a transit system inside a property: the parking lot to the gate, the campsite to the stage, one building to the next. We were founded in 2019 and have been deploying commercially since 2021.</p>
       <div class="hero-ctas"><a href="/#contact-form" class="btn-primary">Get in Touch →</a></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-num">27</div><div class="stat-label">seated passengers per tram</div></div>
       <div class="stat"><div class="stat-num">1</div><div class="stat-label">driver per tram</div></div>
       <div class="stat"><div class="stat-num">2019</div><div class="stat-label">founded</div></div>
-      <div class="stat"><div class="stat-num">US + CA</div><div class="stat-label">service area</div></div>
+      <div class="stat"><div class="stat-num">US &amp; Canada</div><div class="stat-label">service area</div></div>
     </div>
 
     <div class="divider"></div>
 
     <p class="section-label">Why we exist</p>
-    <h2 class="section-heading">Every big property has a gap<br><em>between the car and the seat.</em></h2>
+    <h2 class="section-heading">Every big property has a gap<br><em>between the car and the door.</em></h2>
     <div class="solution-block">
       <p>At a festival it&rsquo;s the walk from the far lot to the entrance. At a stadium it&rsquo;s the half mile from remote parking to the turnstile. At a factory, a hospital or a data center build it&rsquo;s the distance between where people park and where they work. For decades the answer was a long walk, a loose fleet of golf carts, or a highway bus that was never built for the job.</p>
-      <p>We built FlexTram for that gap. A single tram replaces several golf carts, runs a fixed route on a posted schedule, and needs one driver instead of one per cart. At one Southern California deployment, <strong>8 FlexTrams replaced 300 golf carts</strong>. The full argument is in <a href="/blog/we-created-the-category">We Created the Category</a>.</p>
+      <p>We built FlexTram for that gap. A single tram replaces a fleet of golf carts, runs a fixed route on a posted schedule, and needs one driver instead of one per cart. At one Southern California deployment, <strong>8 FlexTrams replaced 300 golf carts</strong>. The full argument is in <a href="/blog/we-created-the-category">We Created the Category</a>.</p>
     </div>
 
     <div class="divider"></div>
 
     <p class="section-label">What we build</p>
-    <div class="specs-grid">
+    <div class="specs-grid specs-grid--about">
       <div class="spec-item"><div class="spec-label">Passenger capacity</div><div class="spec-val">Up to 27 seated</div></div>
       <div class="spec-item"><div class="spec-label">ADA accessible</div><div class="spec-val">Standard</div></div>
-      <div class="spec-item"><div class="spec-label">Operators needed</div><div class="spec-val">1 driver</div></div>
+      <div class="spec-item"><div class="spec-label">Drivers</div><div class="spec-val">1 per tram</div></div>
       <div class="spec-item"><div class="spec-label">Surfaces</div><div class="spec-val">Asphalt, dirt, grass, gravel, sand</div></div>
-      <div class="spec-item"><div class="spec-label">Steering</div><div class="spec-val">TrueFollow™ Steering. The tram’s wheels are linked to steer with the tow vehicle, so each tram follows its path through a turn.</div></div>
+      <div class="spec-item"><div class="spec-label">Steering</div><div class="spec-val">TrueFollow™ Steering</div><div class="spec-note">The tram’s wheels are linked to steer with the tow vehicle, so each tram follows its path through a turn.</div></div>
       <div class="spec-item"><div class="spec-label">Setup</div><div class="spec-val">Deploys in hours, stores compactly</div></div>
     </div>
 
     <div class="divider"></div>
 
     <p class="section-label">How we work</p>
-    <h2 class="section-heading">One platform.<br><em>Four ways to run it.</em></h2>
+    <h2 class="section-heading">One fleet.<br><em>Four ways to run it.</em></h2>
+    <div class="pain-grid models-grid">
+      <div class="pain-card"><div class="pain-title">Rental</div><div class="pain-desc">Equipment for a single event, a weekend or a season.</div></div>
+      <div class="pain-card"><div class="pain-title">Turnkey</div><div class="pain-desc">We bring the trams, the drivers and the route plan, and run the system for you.</div></div>
+      <div class="pain-card"><div class="pain-title">Lease</div><div class="pain-desc">Long-term equipment for properties that need transit every day.</div></div>
+      <div class="pain-card"><div class="pain-title">Purchase</div><div class="pain-desc">Approved organizations can own their fleet. <a href="/purchase-inquiry">Apply to purchase</a>.</div></div>
+    </div>
     <div class="solution-block">
-      <p><strong>Rental.</strong> Equipment for a single event, a weekend or a season. <strong>Turnkey.</strong> We bring the trams, the drivers and the route plan, and run the system for you. <strong>Lease.</strong> Long-term equipment for properties that need transit every day. <strong>Purchase.</strong> Approved organizations can own their fleet; <a href="/purchase-inquiry">apply to purchase</a>.</p>
       <p>Event deployments are trucked in and crewed for the run of the event. Long-term deployments, like owned cruise destinations or data center campuses, can stay on the property and be run by local crews. See <a href="/where-we-operate">where we operate</a> for how mobilization works.</p>
     </div>
 
@@ -202,9 +221,10 @@
 
     <p class="section-label">Where you&rsquo;ve seen us</p>
     <div class="solution-block">
-      <p>FlexTram has run at Coachella, Stagecoach, Bonnaroo, Lollapalooza, EDC, Rolling Loud, NASCAR events, Florida State football, the University of Louisville, Ingredion, LAZ Parking, Live Nation and AEG events, the Savannah Bananas, and Smart Financial Centre at Sugar Land, along with corporate events, factory tours and grand openings. Browse the industries we serve on the <a href="/solutions">solutions page</a>, or watch the fleet in action on our <a href="/videos/">videos page</a>.</p>
+      <p>Our trams have run at Coachella, Stagecoach, Bonnaroo, Lollapalooza, EDC, Rolling Loud, NASCAR events, Florida State football, the University of Louisville, Ingredion, the Savannah Bananas, and Smart Financial Centre at Sugar Land, for partners including Live Nation, AEG and LAZ Parking, along with corporate events, factory tours and grand openings. Browse the industries we serve on the <a href="/solutions">solutions page</a>, or watch the fleet in action on our <a href="/videos/">videos page</a>.</p>
     </div>
 
+    <div class="about-quotes">
     <div class="testimonial-block">
       <p class="testimonial-quote">FlexTram has been a tremendous partner in supporting our football gameday parking operations. They are reliable, professional, and consistently deliver a seamless shuttle experience for our guests. They are also easy to work with, provide data-driven solutions that are adaptable to our evolving needs, and play an important role in enhancing the overall gameday experience for our patrons. We truly value their partnership and the level of service they provide.</p>
       <div class="testimonial-attr">
@@ -220,6 +240,7 @@
         Integrated Marketing &middot; LoanPro
       </div>
     </div>
+    </div>
 
     <div class="divider"></div>
 
@@ -227,7 +248,7 @@
     <div class="faq-list">
       <div class="faq-item"><h3 class="faq-q">What is FlexTram?</h3><div class="faq-a"><p>FlexTram is a company that builds proprietary onsite tram vehicles and runs them as a transit system inside a property: parking lot to gate, building to building, campsite to stage. Each tram carries up to 27 seated passengers with one driver and is ADA-accessible as standard.</p></div></div>
       <div class="faq-item"><h3 class="faq-q">Is FlexTram the same as FlexTrolley?</h3><div class="faq-a"><p>Yes. FlexTrolley is another name people use for FlexTram, and you may also see Flex Tram or Flex Trolley. They all refer to the same company and the same vehicles.</p></div></div>
-      <div class="faq-item"><h3 class="faq-q">When was FlexTram founded?</h3><div class="faq-a"><p>FlexTram was founded in 2019 and began commercial deployments in 2021 and 2022.</p></div></div>
+      <div class="faq-item"><h3 class="faq-q">When was FlexTram founded?</h3><div class="faq-a"><p>FlexTram was founded in 2019 and has been deploying commercially since 2021.</p></div></div>
       <div class="faq-item"><h3 class="faq-q">How can I get FlexTram for my venue or event?</h3><div class="faq-a"><p>Most venues rent equipment for an event or season, or hire FlexTram for a full turnkey deployment with drivers and route planning. Long-term leases are available, and approved organizations can purchase vehicles outright.</p></div></div>
       <div class="faq-item"><h3 class="faq-q">Where does FlexTram operate?</h3><div class="faq-a"><p>Throughout the United States and Canada. International projects are handled case by case.</p></div></div>
     </div>
@@ -238,7 +259,7 @@
       <div class="cta-block-text"><h2>Tell us about your venue.</h2><p>Parking layout, event calendar, the walk your guests or crews make today. We&rsquo;ll show you what a system looks like for your property. Sourcing through a procurement team? <a href="/procurement-packet">Request the procurement packet</a>.</p></div>
       <div class="cta-actions">
         <a href="/#contact-form" class="btn-primary">Get in Touch →</a>
-        <a href="/assets/docs/FlexTram-In-The-Field.pdf" target="_blank" rel="noopener" class="btn-secondary">See it in the field →</a>
+        <a href="/assets/docs/FlexTram-In-The-Field.pdf" target="_blank" rel="noopener" class="btn-secondary">Field sheet (PDF) →</a>
       </div>
     </div>
 
