@@ -357,7 +357,7 @@
 
 @media (max-width: 375px) {
   .post { padding: 1rem var(--page-padding) 2rem; }
-  .post-title { font-size: 20px; }
+  .post-title { font-size: 24px; }
   .post-hero { max-height: 180px; }
   .post-stats { grid-template-columns: 1fr; }
 }
