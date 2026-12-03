@@ -97,16 +97,17 @@ p, .description, .card-description {
 .features-2 .feature-card .feature-photo--agile img { object-position: 80% 50%; }
 .features-2 .feature-card[data-background="image"]:after { background: linear-gradient(to top, rgba(12,10,8,.9) 0%, rgba(12,10,8,.62) 30%, rgba(12,10,8,0) 55%); }
 .features-2 .feature-card[data-background="image"] .card-body { height: 100%; min-height: 0; max-width: none; margin: 0; padding: 24px; position: relative; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; }
+.features-2 .features-capacity { margin: 20px 0 0; text-align: center; font-size: 15px; font-weight: 500; line-height: 1.6; color: #595959; }
 .features-2 .feature-card .feature-rule { display: block; width: 32px; height: 3px; border-radius: 2px; background: #c44323; margin: 0 0 12px; }
 .features-2 .feature-card .card-category { margin: 0 0 6px; padding: 0; text-align: left; }
 .features-2 .feature-card .card-description { margin: 0; text-align: left; color: rgba(255,255,255,.88); }
 /* Symmetry (3-up rows, 768px+): equal reserved lines per card so rules, headings and descriptions line up. */
 @media (min-width: 768px) {
   .features-2 .feature-card .card-category { min-height: 2.4em; }
-  .features-2 .feature-card .card-description { min-height: 7em; }
+  .features-2 .feature-card .card-description { min-height: 8.75em; }
 }
 @media (min-width: 992px) { .features-2 .feature-card .card-description { min-height: 5.25em; } }
-@media (min-width: 1200px) { .features-2 .feature-card .card-description { min-height: 3.5em; } }
+@media (min-width: 1200px) { .features-2 .feature-card .card-description { min-height: 5.25em; } }
 /* Hover zoom (approved 2026-11-29): transform only, off under reduced motion */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .features-2 .feature-card .feature-photo img { transition: transform .9s ease; }
