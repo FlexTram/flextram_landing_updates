@@ -155,4 +155,4 @@ Each video has its own page on flextram.com with a written summary and a scene-b
 - [Route planner](https://www.flextram.com/route-planner): Interactive tool — drop stops on a satellite map of your venue, draw named lines, enter attendance and target wait, and get a basic ops plan (trams, operators, headways, capacity per line) sized with Little's Law. Gated plan, shareable link.
 - [Calendly](https://calendly.com/jb-flextram/30min): 30-minute discovery call.
 - [About FlexTram](https://www.flextram.com/about): Who we are (also known as FlexTrolley), founded 2019, what the vehicle is, the four ways to run it (rental, turnkey, lease, purchase), and where it has deployed.
-- [Where we operate](https://www.flextram.com/where-we-operate): Service area (United States and Canada).
+- [Where we operate](https://www.flextram.com/where-we-operate): Service area (United States and Canada); international partnership inquiries welcome.

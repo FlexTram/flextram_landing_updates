@@ -512,7 +512,7 @@
       <div class="container">
         <div class="row">
           <div class="col-md-8 ml-auto mr-auto">
-            <h2 class="text-center title" style="color:white;">Tell us about your venue.</h2>
+            <h2 id="contact-heading" class="text-center title" style="color:white;">Tell us about your venue.</h2>
             <p class="text-center" style="color:rgba(255,255,255,0.75);font-size:14px;margin-top:-0.5rem;margin-bottom:2rem;"><a href="/where-we-operate" style="color:rgba(255,255,255,0.9);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.3);text-underline-offset:3px;">Deploying across the United States and Canada.</a> Rentals, leases, <a href="/purchase-inquiry" style="color:rgba(255,255,255,0.9);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.3);text-underline-offset:3px;">purchase</a>, and turnkey plans available.</p>
             <div class="contact-success" role="status">
               <p class="contact-success-title"><span class="contact-success-check" aria-hidden="true">&#10003;</span> Message sent.</p>
@@ -544,6 +544,25 @@
                 </div>
               </div>
             </form>
+            <script>
+              // /?inquiry=international#contact-form (from /where-we-operate): pre-fill the
+              // form for an international partnership inquiry. Runs during parse, before
+              // first paint, so nothing shifts.
+              (function () {
+                if (!/[?&]inquiry=international(&|$)/.test(location.search)) return;
+                var f = document.getElementById('contact-form');
+                if (!f) return;
+                f.querySelector('[name="_subject"]').value = 'International Partnership Inquiry — FlexTram.com';
+                f.querySelector('[name="source"]').value = 'international_partnership';
+                var t = document.createElement('input');
+                t.type = 'hidden'; t.name = 'inquiry_type'; t.value = 'International partnership';
+                f.appendChild(t);
+                document.getElementById('contact-heading').textContent = 'Tell us about your international partnership.';
+                var m = document.getElementById('contact-message');
+                if (!m.value) m.value = "I'm interested in an international partnership with FlexTram.\n\nCountry / region: \nOrganization: \nWhat we have in mind: ";
+                m.rows = 6;
+              })();
+            </script>
 
             <div class="contact-alt-divider"><span>or, depending on your timeline</span></div>
 

@@ -25,7 +25,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Where We Operate — FlexTram Service Area Across the United States &amp; Canada</title>
-  <meta name="description" content="FlexTram deploys onsite tram systems across the United States and Canada. Festivals, stadiums, airports, cruise terminals, data centers, corporate campuses." />
+  <meta name="description" content="FlexTram deploys onsite tram systems across the United States and Canada, and welcomes international partnership inquiries. Festivals, stadiums, campuses." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -43,7 +43,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@FlexTram">
   <meta name="twitter:title" content="Where We Operate | FlexTram Service Area">
-  <meta name="twitter:description" content="FlexTram deploys onsite tram systems across the United States and Canada — festivals, stadiums, airports, cruise terminals, corporate campuses.">
+  <meta name="twitter:description" content="FlexTram deploys onsite tram systems across the United States and Canada, and welcomes international partnership inquiries.">
   <meta name="twitter:image" content="https://www.flextram.com/assets/img/og-flextram-v2.jpg">
 
   <!-- Open Graph -->
@@ -51,7 +51,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.flextram.com/where-we-operate" />
   <meta property="og:image" content="https://www.flextram.com/assets/img/og-flextram-v2.jpg" />
-  <meta property="og:description" content="FlexTram deploys onsite tram systems across the United States and Canada — festivals, stadiums, airports, cruise terminals, corporate campuses." />
+  <meta property="og:description" content="FlexTram deploys onsite tram systems across the United States and Canada, and welcomes international partnership inquiries." />
   <meta property="og:site_name" content="FlexTram" />
 
   <script type="application/ld+json">
@@ -97,7 +97,7 @@
         "name": "Do you serve venues outside the United States and Canada?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "International deployments outside the U.S. and Canada are handled case by case. The longer the engagement and the larger the deployment, the more flexibility we have on logistics. Reach out and we'll walk through what's feasible for your venue, timeline, and equipment requirements."
+          "text": "Our deployments run across the U.S. and Canada, and we're interested in international partnerships with operators, venue groups, and event companies elsewhere. Send an international inquiry through our contact form, tell us where you operate and what you have in mind, and we'll walk through what's feasible."
         }
       },
       {
@@ -167,6 +167,16 @@
 
     <div class="divider"></div>
 
+    <p class="section-label">International partnerships</p>
+    <h2 class="section-heading">Outside North America?<br><em>Let&rsquo;s talk partnership.</em></h2>
+
+    <div class="solution-block">
+      <p>Our own deployments run across the United States and Canada. Beyond them, we&rsquo;re interested in international partnerships with operators, venue groups, and event companies that want FlexTram in their market. Tell us where you operate and what you have in mind, and we&rsquo;ll take it from there.</p>
+    </div>
+    <div class="hero-ctas intl-cta"><a href="/?inquiry=international#contact-form" class="btn-primary js-intl">Start an international inquiry &rarr;</a></div>
+
+    <div class="divider"></div>
+
     <p class="section-label">Common questions</p>
     <div class="faq-list">
       <div class="faq-item">
@@ -175,7 +185,7 @@
       </div>
       <div class="faq-item">
         <h3 class="faq-q">Do you serve venues outside the United States and Canada?</h3>
-        <div class="faq-a"><p>International deployments outside the U.S. and Canada are handled case by case. The longer the engagement and the larger the deployment, the more flexibility we have on logistics. Reach out and we'll walk through what's feasible for your venue, timeline, and equipment requirements.</p></div>
+        <div class="faq-a"><p>Our deployments run across the U.S. and Canada, and we're interested in international partnerships with operators, venue groups, and event companies elsewhere. <a href="/?inquiry=international#contact-form" class="js-intl">Send an international inquiry</a>, tell us where you operate and what you have in mind, and we'll walk through what's feasible.</p></div>
       </div>
       <div class="faq-item">
         <h3 class="faq-q">How is equipment mobilized to a site?</h3>
@@ -194,7 +204,7 @@
     <div class="divider"></div>
 
     <div class="cta-block">
-      <div class="cta-block-text"><h2>Tell us about your venue.</h2><p>Coverage spans the United States and Canada. The earlier you tell us about the event, opening, or operating footprint, the more we can shape around it. Rentals, leases, turnkey transportation plans, and permanent-storage deployments available. Sourcing through a procurement team? <a href="/procurement-packet">Request the procurement packet</a>.</p></div>
+      <div class="cta-block-text"><h2>Tell us about your venue.</h2><p>Coverage spans the United States and Canada; outside North America, <a href="/?inquiry=international#contact-form" class="js-intl">ask about international partnerships</a>. The earlier you tell us about the event, opening, or operating footprint, the more we can shape around it. Rentals, leases, turnkey transportation plans, and permanent-storage deployments available. Sourcing through a procurement team? <a href="/procurement-packet">Request the procurement packet</a>.</p></div>
       <div class="cta-actions">
         <a href="/#contact-form" class="btn-primary">Get in Touch →</a>
         <a href="/assets/docs/FlexTram-In-The-Field.pdf" target="_blank" rel="noopener" class="btn-secondary">See it in the field →</a>
@@ -218,5 +228,13 @@
     </div>
   </footer>
   <script src="assets/js/yt-facade.js?v=2" defer></script>
+  <script>
+    // International inquiries open the homepage form pre-filled (see index.html).
+    document.querySelectorAll('.js-intl').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'cta_click', { cta_type: 'international_inquiry', cta_location: 'where_we_operate' });
+      });
+    });
+  </script>
 </body>
 </html>
