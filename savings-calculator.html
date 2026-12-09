@@ -944,6 +944,7 @@
       fd.append("flextrams_needed", lastResult.trams || "—");
       fd.append("annual_savings_range", lastResult.annualRange || "—");
       fd.append("five_year_range", lastResult.fiveYearRange || "—");
+      if (window.ftJourney) window.ftJourney.appendTo(fd);
       const res = await fetch("https://formspree.io/f/mykvjpbo", {
         method: "POST",
         headers: { "Accept": "application/json" },
@@ -1002,5 +1003,6 @@
     })();
   </script>
 
+  <script src="/assets/js/journey.js" defer></script>
 </body>
 </html>
