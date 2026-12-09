@@ -98,6 +98,7 @@
       <p class="eyebrow">For procurement &amp; sourcing teams</p>
       <h1>Request the procurement packet.</h1>
       <p class="lead">FlexTram supports formal RFP processes and procurement-led sourcing. Tell us who you are and Joseph will send a packet built for your project within one business day, covering the documentation procurement teams ask for when they evaluate a tram-system vendor.</p>
+      <p class="lead" style="font-size: 15px; margin-bottom: 0;">Adding FlexTram to an RFP or vendor list? Name <strong>Joseph Bradley, Head of Sales / Partnerships</strong>: <a class="js-mail" href="/#contact-form" data-u="jb" data-d="flextram.com" data-s="RFP%20contact%20%E2%80%94%20FlexTram" data-loc="procurement_packet_page" data-show>email Joseph</a>.</p>
     </div>
 
     <section class="bid-step" style="margin-bottom: 2.5rem;">
@@ -152,6 +153,7 @@
             <select id="proc-type" name="project_type">
               <option value="">Select…</option>
               <option>Festival / outdoor event</option>
+              <option>Multi-venue / mega-event</option>
               <option>Stadium / arena</option>
               <option>Cruise terminal / port operation</option>
               <option>Cruise destination / island</option>
@@ -239,6 +241,23 @@
             cta_destination: dest
           });
         }
+      });
+    })();
+  </script>
+
+  <script>
+    // Named contact for RFP lists. Address is split across data attributes and
+    // assembled here so no complete address sits in the HTML source.
+    (function() {
+      var AT = String.fromCharCode(64);
+      Array.prototype.forEach.call(document.querySelectorAll('.js-mail'), function(el) {
+        var addr = el.getAttribute('data-u') + AT + el.getAttribute('data-d');
+        var subj = el.getAttribute('data-s');
+        el.setAttribute('href', 'mailto:' + addr + (subj ? '?subject=' + subj : ''));
+        if (el.hasAttribute('data-show')) el.textContent = addr;
+        el.addEventListener('click', function() {
+          if (typeof gtag === 'function') gtag('event', 'cta_click', { cta_type: 'email_named_contact', cta_location: el.getAttribute('data-loc') || 'body', cta_destination: 'mailto' });
+        });
       });
     })();
   </script>
