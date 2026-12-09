@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Redirect stub: flextram.com/hello is printed on the field sheet PDF and its QR code (?via=qr).
+       Sends visitors to the pre-filled homepage form with UTMs: medium qr / pdf / typed_url.
+       GitHub Pages can't serve a 301, so this is the site's standard stand-in
+       (see case-studies.html). Do not add to sitemap or llms.txt. -->
+  <meta name="robots" content="noindex,follow">
+  <title>FlexTram — Tell us about your venue</title>
+  <meta http-equiv="refresh" content="1; url=/?inquiry=field-sheet&utm_source=field_sheet&utm_medium=typed_url&utm_campaign=found_sheet#contact-form">
+  <script>(function(){var v=(location.search.match(/[?&]via=([a-z_]+)/)||[])[1]||'typed';
+var med=v==='qr'?'qr':(v.indexOf('pdf')===0?'pdf':'typed_url');
+location.replace('/?inquiry=field-sheet&utm_source=field_sheet&utm_medium='+med+'&utm_campaign=found_sheet&utm_content='+v+'#contact-form');})();</script>
+  <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:80px auto;padding:0 24px;color:#111;line-height:1.5}</style>
+</head>
+<body>
+  <p>Taking you to <a href="/?inquiry=field-sheet&utm_source=field_sheet&utm_medium=typed_url&utm_campaign=found_sheet#contact-form">FlexTram</a>&hellip;</p>
+</body>
+</html>

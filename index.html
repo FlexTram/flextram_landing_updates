@@ -545,22 +545,33 @@
               </div>
             </form>
             <script>
-              // /?inquiry=international#contact-form (from /where-we-operate): pre-fill the
-              // form for an international partnership inquiry. Runs during parse, before
-              // first paint, so nothing shifts.
+              // Pre-filled inquiries. /?inquiry=international#contact-form (from /where-we-operate)
+              // and /?inquiry=field-sheet#contact-form (from /hello, the field sheet's QR code and
+              // short address). Runs during parse, before first paint, so nothing shifts.
               (function () {
-                if (!/[?&]inquiry=international(&|$)/.test(location.search)) return;
+                var k = (location.search.match(/[?&]inquiry=([a-z-]+)/) || [])[1];
+                var cfg = {
+                  'international': { subject: 'International Partnership Inquiry — FlexTram.com', source: 'international_partnership', type: 'International partnership',
+                    heading: 'Tell us about your international partnership.',
+                    message: "I'm interested in an international partnership with FlexTram.\n\nCountry / region: \nOrganization: \nWhat we have in mind: " },
+                  'field-sheet': { subject: 'Field Sheet Inquiry — FlexTram.com', source: 'field_sheet', type: 'Field sheet (PDF / QR)',
+                    heading: 'Thanks for checking out our field sheet. Tell us about your venue.' }
+                }[k];
                 var f = document.getElementById('contact-form');
-                if (!f) return;
-                f.querySelector('[name="_subject"]').value = 'International Partnership Inquiry — FlexTram.com';
-                f.querySelector('[name="source"]').value = 'international_partnership';
+                if (!cfg || !f) return;
+                // They came to fill in this form: skip the buy-or-rent toast this session.
+                try { sessionStorage.setItem('purchaseToastSeen', '1'); } catch (e) {}
+                f.querySelector('[name="_subject"]').value = cfg.subject;
+                f.querySelector('[name="source"]').value = cfg.source;
                 var t = document.createElement('input');
-                t.type = 'hidden'; t.name = 'inquiry_type'; t.value = 'International partnership';
+                t.type = 'hidden'; t.name = 'inquiry_type'; t.value = cfg.type;
                 f.appendChild(t);
-                document.getElementById('contact-heading').textContent = 'Tell us about your international partnership.';
-                var m = document.getElementById('contact-message');
-                if (!m.value) m.value = "I'm interested in an international partnership with FlexTram.\n\nCountry / region: \nOrganization: \nWhat we have in mind: ";
-                m.rows = 6;
+                document.getElementById('contact-heading').textContent = cfg.heading;
+                if (cfg.message) {
+                  var m = document.getElementById('contact-message');
+                  if (!m.value) m.value = cfg.message;
+                  m.rows = 6;
+                }
               })();
             </script>
 
