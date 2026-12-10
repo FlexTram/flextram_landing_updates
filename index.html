@@ -27,6 +27,7 @@
     // first paint without losing analytics coverage (events buffer in dataLayer
     // and flush when gtag.js loads).
     document.documentElement.className += ' reveal-js'; // hides the navbar logo while the reveal hero shows its own
+    window['ga-disable-G-ZYK6B5M9QT'] = !/(^|\.)flextram\.com$/.test(location.hostname); // live site only: no local test visits
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());

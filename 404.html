@@ -6,6 +6,7 @@
        On 404 we also send the requested path + referrer as a page_view param
        so broken inbound links are visible in GA4 rather than silent. -->
   <script>
+    window['ga-disable-G-ZYK6B5M9QT'] = !/(^|\.)flextram\.com$/.test(location.hostname); // live site only: no local test visits
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());

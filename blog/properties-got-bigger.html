@@ -16,6 +16,7 @@ image_alt: Atlanta Braves Battery district mixed-use development with stadium si
     // interaction or 2.5s idle timeout (whichever first). Reduces LCP/TBT on
     // first paint without losing analytics coverage (events buffer in dataLayer
     // and flush when gtag.js loads).
+    window['ga-disable-G-ZYK6B5M9QT'] = !/(^|\.)flextram\.com$/.test(location.hostname); // live site only: no local test visits
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
