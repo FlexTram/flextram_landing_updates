@@ -239,6 +239,10 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.flextram.com/assets/img/hero-football-stadiums.jpg</image:loc>
+      <image:caption>Two FlexTram trams in tandem behind one tow vehicle beside the University of Louisville football stadium</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.flextram.com/blog/world-cup-fan-first-mobility</loc>
@@ -387,6 +391,10 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.flextram.com/assets/img/flextram-tram-rear-night.jpg</image:loc>
+      <image:caption>A FlexTram tram and its tow vehicle, staged at night</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.flextram.com/where-we-operate</loc>
@@ -880,12 +888,16 @@
   </url>
   <url>
     <loc>https://www.flextram.com/blog/sponsorship-untapped-frontier</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.flextram.com/assets/img/flextram_event3.jpg</image:loc>
       <image:caption>FlexTram tram shuttle at outdoor live event venue at night</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.flextram.com/assets/img/the-jack-bbq-tram-banner.jpg</image:loc>
+      <image:caption>Event branding on a FlexTram rear panel at The Jack World Championship Invitational Barbecue, Lynchburg, Tennessee</image:caption>
     </image:image>
   </url>
   <url>
