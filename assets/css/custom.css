@@ -97,7 +97,12 @@ p, .description, .card-description {
 .features-2 .feature-card .feature-photo--agile img { object-position: 80% 50%; }
 .features-2 .feature-card[data-background="image"]:after { background: linear-gradient(to top, rgba(12,10,8,.9) 0%, rgba(12,10,8,.62) 30%, rgba(12,10,8,0) 55%); }
 .features-2 .feature-card[data-background="image"] .card-body { height: 100%; min-height: 0; max-width: none; margin: 0; padding: 24px; position: relative; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; }
-.features-2 .features-capacity { margin: 20px 0 0; text-align: center; font-size: 15px; font-weight: 500; line-height: 1.6; color: #595959; }
+/* "Built to Move" intro above the homepage video (mirrors the inline block in index.html). */
+.video-intro{text-align:center;max-width:720px;margin:0 auto 32px}
+.video-intro .feature-rule{display:block;width:32px;height:3px;border-radius:2px;background:#c44323;margin:0 auto 16px}
+.video-intro-title{font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#1a1a18;margin:0 0 12px;padding:0;text-transform:none}
+.video-intro-sub{font-size:16px;font-weight:500;line-height:1.6;color:#595959;margin:0}
+
 .features-2 .feature-card .feature-rule { display: block; width: 32px; height: 3px; border-radius: 2px; background: #c44323; margin: 0 0 12px; }
 .features-2 .feature-card .card-category { margin: 0 0 6px; padding: 0; text-align: left; }
 .features-2 .feature-card .card-description { margin: 0; text-align: left; color: rgba(255,255,255,.88); }

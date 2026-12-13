@@ -124,7 +124,7 @@
     @media(min-width:768px){.features-2 .feature-card .card-category{min-height:2.4em}.features-2 .feature-card .card-description{min-height:8.75em}}
     @media(min-width:992px){.features-2 .feature-card .card-description{min-height:5.25em}}
     @media(min-width:1200px){.features-2 .feature-card .card-description{min-height:5.25em}}
-    .features-2 .features-capacity{margin:20px 0 0;text-align:center;font-size:15px;font-weight:500;line-height:1.6;color:#595959}
+    .video-intro{text-align:center;max-width:720px;margin:0 auto 32px}.video-intro .feature-rule{display:block;width:32px;height:3px;border-radius:2px;background:#c44323;margin:0 auto 16px}.video-intro-title{font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#1a1a18;margin:0 0 12px;padding:0;text-transform:none}.video-intro-sub{font-size:16px;font-weight:500;line-height:1.6;color:#595959;margin:0}
     /* Hover zoom (Joseph approved 2026-11-29): transform only, hover-capable devices, off under reduced motion */
     @media(hover:hover) and (prefers-reduced-motion:no-preference){.features-2 .feature-card .feature-photo img{transition:transform .9s ease}.features-2 .feature-card:hover .feature-photo img{transform:scale(1.03)}}
     @media(max-width:768px){.features-2 .card[data-background="image"]{height:380px}}
@@ -350,7 +350,6 @@
             </div>
           </div>
         </div>
-        <p class="features-capacity">One tow vehicle pulls a single tram for 15 passengers, or two in tandem for 27.</p>
       </div>
     </div>
 
@@ -359,6 +358,11 @@
        when it nears the viewport (script at end of body). -->
   <div class="hero-video-section">
     <div class="container">
+      <div class="video-intro">
+        <span class="feature-rule" aria-hidden="true"></span>
+        <h2 class="video-intro-title">Built to Move</h2>
+        <p class="video-intro-sub">One tow vehicle pulls a single tram for 15 passengers, or two in tandem for 27.</p>
+      </div>
       <div class="hero-video">
         <video id="heroVideo" muted loop playsinline preload="none" data-poster="assets/img/hero-poster.webp"
         width="960" height="540"
