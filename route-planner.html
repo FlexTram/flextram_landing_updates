@@ -510,7 +510,7 @@
     </div>
     <div class="grid" style="margin-top:18px;">
       <label class="check"><input type="checkbox" id="vip"/><span>Add VIP / concierge pickups<small>On-call point-to-point service layered on the lines. Adds a utility unit.</small></span></label>
-      <label class="check"><input type="checkbox" id="adaOnly"/><span>This service is only for riders with disabilities<small>Every FlexTram is ADA-ready. Tick this only if the whole system is a dedicated accessible service.</small></span></label>
+      <label class="check"><input type="checkbox" id="adaOnly"/><span>This service is only for riders with disabilities<small>Wheelchair-accessible units are available on any line. Tick this only if the whole system is a dedicated accessible service.</small></span></label>
     </div>
 
     <button type="button" class="advanced-toggle" id="advToggle">Advanced inputs</button>
@@ -618,7 +618,7 @@
   </div>
 
   <div class="fine">
-    This is a planning estimate, not a quote. Fleet size uses Little's Law on each line: cycle time (route length at planning speed plus dwell at every stop) divided by headway (twice your target wait), then checked against peak riders per hour at your seat count. Routes follow mapped public roads where the map data has them (routing by OSRM / OpenStreetMap); parking-lot aisles and service roads are often unmapped, so a drawn route may skirt a lot your tram would cut through. Add a stop along the real path to correct it. Click a line to add shaping points and trace the real tram path; a traced leg uses its drawn length with no road factor. A leg whose road route runs more than twice the straight distance is treated as an unmapped tram path and drawn direct (dashed) instead; tick "direct" on a line to do that for the whole line. Where routing is unavailable the line is a dashed straight-line estimate scaled by the road factor. Every FlexTram is ADA-compliant and seats up to 27 with one operator. Map imagery © Esri and contributors; venue search, capacity, lot and entrance suggestions from OpenStreetMap (Nominatim, Overpass) and Wikidata. Already running a cart fleet? The <a href="/savings-calculator">savings calculator</a> covers what consolidating it costs and saves.
+    This is a planning estimate, not a quote. Fleet size uses Little's Law on each line: cycle time (route length at planning speed plus dwell at every stop) divided by headway (twice your target wait), then checked against peak riders per hour at your seat count. Routes follow mapped public roads where the map data has them (routing by OSRM / OpenStreetMap); parking-lot aisles and service roads are often unmapped, so a drawn route may skirt a lot your tram would cut through. Add a stop along the real path to correct it. Click a line to add shaping points and trace the real tram path; a traced leg uses its drawn length with no road factor. A leg whose road route runs more than twice the straight distance is treated as an unmapped tram path and drawn direct (dashed) instead; tick "direct" on a line to do that for the whole line. Where routing is unavailable the line is a dashed straight-line estimate scaled by the road factor. Wheelchair-accessible units are available; each FlexTram seats up to 27 with one operator. Map imagery © Esri and contributors; venue search, capacity, lot and entrance suggestions from OpenStreetMap (Nominatim, Overpass) and Wikidata. Already running a cart fleet? The <a href="/savings-calculator">savings calculator</a> covers what consolidating it costs and saves.
   </div>
 </div>
 
@@ -1136,7 +1136,7 @@
       "<li><strong>" + r.operators + " tram operators</strong>: one per tram" + (r.shifts > 1 ? ", two shifts across " + r.hours + " hours of service." : " for a single " + r.hours + "-hour shift.") + "</li>",
       r.lead ? "<li><strong>1 program lead</strong> running dispatch, VIP calls, and stop coverage. Standard for fleets of four or more.</li>" : "",
       "<li><strong>" + r.ambassadors + " brand ambassador" + (r.ambassadors > 1 ? "s" : "") + "</strong> at the busiest stops for the first events, until riders know the lines.</li>",
-      "<li>Every tram is ADA-compliant; no separate accessible unit is required" + ($("adaOnly").checked ? ". This plan is sized as a dedicated accessible service (" + r.seats + " riders per trip, longer dwell)." : ".") + "</li>"
+      "<li>Wheelchair-accessible units run on the same routes, or can be dispatched on request" + ($("adaOnly").checked ? ". This plan is sized as a dedicated accessible service (" + r.seats + " riders per trip, longer dwell)." : ".") + "</li>"
     ].join("") : "<li class='muted'>Add a line to see staffing.</li>";
 
     $("methodList").innerHTML = ready ? [
