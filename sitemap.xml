@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.flextram.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
       <image:image>
@@ -278,12 +278,16 @@
   </url>
   <url>
     <loc>https://www.flextram.com/blog/data-center-construction-people-moving</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
       <image:image>
       <image:loc>https://www.flextram.com/assets/img/hero-data-center-construction.jpg</image:loc>
       <image:caption>Construction workers climbing scaffolding at a data center build site</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.flextram.com/assets/img/data-center-fleet-lineup-tate.jpg</image:loc>
+      <image:caption>FlexTram trams staged at Tate, a data center client</image:caption>
     </image:image>
   </url>
   <url>
@@ -966,12 +970,16 @@
   </url>
   <url>
     <loc>https://www.flextram.com/solutions/data-centers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://www.flextram.com/assets/img/hero-data-center-construction.jpg</image:loc>
       <image:caption>Long interior corridor of electrical switchgear lineups staged on pallets inside a data center under construction</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.flextram.com/assets/img/data-center-fleet-staged-tate.jpg</image:loc>
+      <image:caption>FlexTram fleet staged indoors at Tate, a data center client</image:caption>
     </image:image>
   </url>
   <url>
