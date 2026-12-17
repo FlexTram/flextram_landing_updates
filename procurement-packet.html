@@ -182,6 +182,28 @@
           </div>
         </div>
 
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="proc-due">Response or RFP due date <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <input id="proc-due" type="date" name="rfp_due_date">
+          </div>
+          <div class="bid-field">
+            <label for="proc-portal">Supplier portal or bidders list to register on <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <input id="proc-portal" type="text" name="supplier_portal" inputmode="url" autocomplete="off" placeholder="Link, or the portal's name">
+          </div>
+        </div>
+
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="proc-location">Location / venue(s) <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <input id="proc-location" type="text" name="location" placeholder="City, state, or venue names">
+          </div>
+          <div class="bid-field">
+            <label for="proc-size">Rough size <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <input id="proc-size" type="text" name="rough_size" placeholder="e.g. 5,000 riders a day, or 6 trams">
+          </div>
+        </div>
+
         <div class="bid-field">
           <label for="proc-notes">Anything specific the packet should address? <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
           <textarea id="proc-notes" name="notes" rows="3" placeholder="e.g. specific compliance requirements, deployment-window constraints, or vendor questionnaire fields you need filled."></textarea>
@@ -216,6 +238,20 @@
             gtag('event', 'procurement_packet_submit', { form_id: 'procurement-form' });
           }
         });
+      }
+
+      // Flag active RFPs in the inbox subject line.
+      var timeline = document.getElementById('proc-timeline');
+      var subject = form && form.querySelector('input[name="_subject"]');
+      if (timeline && subject) {
+        var baseSubject = subject.value;
+        var setSubject = function() {
+          subject.value = timeline.value.indexOf('Active RFP') === 0
+            ? 'Procurement Packet — ACTIVE RFP — FlexTram.com'
+            : baseSubject;
+        };
+        timeline.addEventListener('change', setSubject);
+        setSubject();
       }
 
       // Form start: first interaction with any field (once per page load)
