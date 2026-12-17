@@ -205,6 +205,17 @@
           </div>
         </div>
 
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="pi-due">Response or RFP due date <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <input id="pi-due" type="date" name="rfp_due_date">
+          </div>
+          <div class="bid-field">
+            <label for="pi-portal">Supplier portal or bidders list to register on <span style="color: var(--color-text-tertiary); font-weight: 400;">(optional)</span></label>
+            <input id="pi-portal" type="text" name="supplier_portal" inputmode="url" autocomplete="off" placeholder="Link, or the portal's name">
+          </div>
+        </div>
+
         <div class="bid-field">
           <label for="pi-use">How the trams will be used <span class="bid-field-required">*</span></label>
           <textarea id="pi-use" name="intended_use" rows="3" required placeholder="e.g. lot-to-gate shuttles on 7 home game days plus concerts; year-round resort loop between the lodge and the marina."></textarea>
@@ -227,6 +238,26 @@
     (function() {
       var form = document.getElementById('purchase-form');
       var btn = document.getElementById('purchase-submit');
+
+      // Flag RFP-driven inquiries in the inbox subject line.
+      var due = document.getElementById('pi-due');
+      var portal = document.getElementById('pi-portal');
+      var subject = form && form.querySelector('input[name="_subject"]');
+      if (due && portal && subject) {
+        var baseSubject = subject.value;
+        var setSubject = function() {
+          subject.value = (due.value || portal.value.trim())
+            ? 'Purchase Inquiry — RFP — FlexTram.com'
+            : baseSubject;
+        };
+        ['input', 'change'].forEach(function(ev) {
+          due.addEventListener(ev, setSubject);
+          portal.addEventListener(ev, setSubject);
+        });
+        form.addEventListener('submit', setSubject, true);
+        setSubject();
+      }
+
       if (form && btn) {
         form.addEventListener('submit', function() {
           btn.disabled = true;
