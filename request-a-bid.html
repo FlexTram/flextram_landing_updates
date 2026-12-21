@@ -81,6 +81,12 @@
     "sameAs": ["https://www.instagram.com/flextrams/", "https://www.youtube.com/channel/UCpsB7uSokUzjf1TS0W5KaIQ", "https://www.linkedin.com/company/flextram"]
   }
   </script>
+  <style>
+    .bid-optional { color: var(--color-text-tertiary); font-weight: 400; }
+    .bid-more { border-top: 0.5px solid var(--color-border-mid); border-bottom: 0.5px solid var(--color-border-mid); padding: 1rem 0; }
+    .bid-more summary { cursor: pointer; font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+    .bid-more .bid-step { margin-top: 1.5rem; padding-bottom: 0.5rem; }
+  </style>
 </head>
 <body>
 
@@ -104,7 +110,7 @@
     <div class="bid-hero">
       <p class="eyebrow">For procurement &amp; operations teams</p>
       <h1>Request a bid.<br><em>Get a tailored response in 24 hours.</em></h1>
-      <p class="lead">Submitting an RFP, sourcing a vendor, or scoping a large deployment? This form gives us what we need to respond with a real bid — rental or turnkey — tied to your event specs. Coverage spans the <a href="/where-we-operate">United States and Canada</a>. Still evaluating vendors and need procurement-grade documentation first? <a href="/procurement-packet">Request the Packet</a>. Exploring instead? The <a href="/#contact-form">homepage contact form</a> is probably a better fit. Or if your timeline is tight, <a href="https://calendly.com/jb-flextram/30min" target="_blank" rel="noopener">book a 30-min call</a> and we'll accelerate.</p>
+      <p class="lead">Five quick answers are enough to start: who you are, where it is, and whether you want vehicles only or the full service. Joseph will follow up for the rest.</p>
     </div>
 
     <form class="bid-form" id="bid-form" data-ajax-submit action="https://formspree.io/f/mvzzoarr" method="POST" accept-charset="UTF-8" name="bid-request">
@@ -113,19 +119,70 @@
       <input type="hidden" name="source" value="bid_request">
       <input type="hidden" name="_gotcha">
 
-      <!-- STEP 1 — YOUR EVENT -->
       <fieldset class="bid-step">
-        <legend><span>Step 1</span>Your event</legend>
+        <legend>The basics</legend>
 
-        <div class="bid-field">
-          <label for="event-name">Event name <span class="bid-field-required">*</span></label>
-          <input id="event-name" type="text" name="event_name" required placeholder="e.g. Summer Music Festival 2027">
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="contact-name">Full name <span class="bid-field-required">*</span></label>
+            <input id="contact-name" type="text" name="name" required>
+          </div>
+          <div class="bid-field">
+            <label for="contact-email">Email <span class="bid-field-required">*</span></label>
+            <input id="contact-email" type="email" name="email" required>
+          </div>
         </div>
 
         <div class="bid-field-row">
           <div class="bid-field">
-            <label for="event-type">Event type <span class="bid-field-required">*</span></label>
-            <select id="event-type" name="event_type" required>
+          <label for="contact-org">Organization <span class="bid-field-required">*</span></label>
+          <input id="contact-org" type="text" name="organization" required>
+        </div>
+          <div class="bid-field">
+            <label for="event-city">City, State <span class="bid-field-required">*</span></label>
+            <input id="event-city" type="text" name="event_city" required placeholder="e.g. St. Charles, IA">
+          </div>
+        </div>
+
+        <div class="bid-field">
+          <label>Service model <span class="bid-field-required">*</span></label>
+          <div class="bid-radio-group">
+            <label><input type="radio" name="service_model" value="rental" required> <span><strong>Vehicle rental</strong> — we deliver vehicles, your team provides drivers and day-of operations.</span></label>
+            <label><input type="radio" name="service_model" value="turnkey"> <span><strong>Turnkey system</strong> — FlexTram provides vehicles, drivers, dispatch, and on-site operations. You run your event; we run the transportation.</span></label>
+            <label><input type="radio" name="service_model" value="advise"> <span><strong>Not sure — advise us.</strong> We'll recommend the right model based on your event and team.</span></label>
+          </div>
+        </div>
+
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="event-start">Event start date <span class="bid-optional">(optional)</span></label>
+            <input id="event-start" type="date" name="event_start">
+          </div>
+          <div class="bid-field">
+            <label for="event-end">Event end date <span class="bid-optional">(optional)</span></label>
+            <input id="event-end" type="date" name="event_end">
+            <span class="bid-hint">Include build/teardown if tram service is needed for those days.</span>
+          </div>
+        </div>
+
+        <div class="bid-field">
+          <label for="additional-details">Anything else we should know? <span class="bid-optional">(optional)</span></label>
+          <textarea id="additional-details" name="additional_details" placeholder="e.g. specific branding needs, prior vendor context, access constraints, multi-venue logistics, sponsorship activations…"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Everything in here is optional; the fields still submit while it is closed -->
+      <details class="bid-more" id="bid-more">
+        <summary>Add more detail <span class="bid-optional">(optional, helps us price it faster)</span></summary>
+        <div class="bid-step">
+        <div class="bid-field-row">
+          <div class="bid-field">
+          <label for="event-name">Event name</label>
+          <input id="event-name" type="text" name="event_name" placeholder="e.g. Summer Music Festival 2027">
+        </div>
+          <div class="bid-field">
+            <label for="event-type">Event type</label>
+            <select id="event-type" name="event_type">
               <option value="">Select…</option>
               <option>Festival / outdoor event</option>
               <option>Multi-venue / mega-event</option>
@@ -140,36 +197,6 @@
               <option>Construction + grand opening</option>
               <option>Other / mixed</option>
             </select>
-          </div>
-          <div class="bid-field">
-            <label for="event-city">City, State <span class="bid-field-required">*</span></label>
-            <input id="event-city" type="text" name="event_city" required placeholder="e.g. St. Charles, IA">
-          </div>
-        </div>
-
-        <div class="bid-field-row">
-          <div class="bid-field">
-            <label for="event-start">Event start date <span class="bid-field-required">*</span></label>
-            <input id="event-start" type="date" name="event_start" required>
-          </div>
-          <div class="bid-field">
-            <label for="event-end">Event end date <span class="bid-field-required">*</span></label>
-            <input id="event-end" type="date" name="event_end" required>
-            <span class="bid-hint">Include build/teardown if tram service is needed for those days.</span>
-          </div>
-        </div>
-      </fieldset>
-
-      <!-- STEP 2 — SCOPE -->
-      <fieldset class="bid-step">
-        <legend><span>Step 2</span>What you need to move</legend>
-
-        <div class="bid-field">
-          <label>Service model <span class="bid-field-required">*</span></label>
-          <div class="bid-radio-group">
-            <label><input type="radio" name="service_model" value="rental" required> <span><strong>Vehicle rental</strong> — we deliver vehicles, your team provides drivers and day-of operations.</span></label>
-            <label><input type="radio" name="service_model" value="turnkey"> <span><strong>Turnkey system</strong> — FlexTram provides vehicles, drivers, dispatch, and on-site operations. You run your event; we run the transportation.</span></label>
-            <label><input type="radio" name="service_model" value="advise"> <span><strong>Not sure — advise us.</strong> We'll recommend the right model based on your event and team.</span></label>
           </div>
         </div>
 
@@ -198,13 +225,14 @@
             </select>
           </div>
           <div class="bid-field">
-            <label for="peak-headcount">Peak daily headcount (optional)</label>
+            <label for="peak-headcount">Peak daily headcount</label>
             <input id="peak-headcount" type="text" name="peak_headcount" placeholder="e.g. 30,000 fans / 2,500 crew" inputmode="numeric">
             <span class="bid-hint">Ballpark is fine — we'll refine on the call.</span>
           </div>
         </div>
 
-        <div class="bid-field">
+        <div class="bid-field-row">
+          <div class="bid-field">
           <label for="service-duration">Service duration</label>
           <select id="service-duration" name="service_duration">
             <option value="">Select…</option>
@@ -214,44 +242,6 @@
             <option>Multi-event / season-long</option>
           </select>
         </div>
-      </fieldset>
-
-      <!-- STEP 3 — YOU & YOUR ORG -->
-      <fieldset class="bid-step">
-        <legend><span>Step 3</span>You &amp; your organization</legend>
-
-        <div class="bid-field-row">
-          <div class="bid-field">
-            <label for="contact-name">Full name <span class="bid-field-required">*</span></label>
-            <input id="contact-name" type="text" name="name" required>
-          </div>
-          <div class="bid-field">
-            <label for="contact-title">Role / title <span class="bid-field-required">*</span></label>
-            <input id="contact-title" type="text" name="role" required placeholder="e.g. Director of Ops">
-          </div>
-        </div>
-
-        <div class="bid-field">
-          <label for="contact-org">Organization <span class="bid-field-required">*</span></label>
-          <input id="contact-org" type="text" name="organization" required>
-        </div>
-
-        <div class="bid-field-row">
-          <div class="bid-field">
-            <label for="contact-email">Email <span class="bid-field-required">*</span></label>
-            <input id="contact-email" type="email" name="email" required>
-          </div>
-          <div class="bid-field">
-            <label for="contact-phone">Phone (optional)</label>
-            <input id="contact-phone" type="tel" name="phone" placeholder="Preferred for fast follow-up">
-          </div>
-        </div>
-
-        <div class="bid-field-row">
-          <div class="bid-field">
-            <label for="bid-deadline">Bid submission deadline (optional)</label>
-            <input id="bid-deadline" type="date" name="bid_deadline">
-          </div>
           <div class="bid-field">
             <label for="decision-timeline">Decision timeline</label>
             <select id="decision-timeline" name="decision_timeline">
@@ -264,24 +254,24 @@
           </div>
         </div>
 
-        <div class="bid-field">
-          <label>Required documents from FlexTram <span class="bid-hint">Select what your internal process needs.</span></label>
-          <div class="bid-checkbox-group">
-            <label><input type="checkbox" name="required_docs" value="Certificate of insurance (COI)"> Certificate of insurance (COI)</label>
-            <label><input type="checkbox" name="required_docs" value="W-9"> W-9</label>
-            <label><input type="checkbox" name="required_docs" value="Safety record"> Safety record</label>
-            <label><input type="checkbox" name="required_docs" value="Client references"> Client references</label>
-            <label><input type="checkbox" name="required_docs" value="Past deployment list"> Past deployment list</label>
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="contact-title">Role / title</label>
+            <input id="contact-title" type="text" name="role" placeholder="e.g. Director of Ops">
+          </div>
+          <div class="bid-field">
+            <label for="contact-phone">Phone</label>
+            <input id="contact-phone" type="tel" name="phone" placeholder="Preferred for fast follow-up">
           </div>
         </div>
-      </fieldset>
 
-      <!-- STEP 4 — ANYTHING ELSE -->
-      <fieldset class="bid-step">
-        <legend><span>Step 4</span>Anything else</legend>
-
-        <div class="bid-field">
-          <label for="referral-source">How did you find us? (optional)</label>
+        <div class="bid-field-row">
+          <div class="bid-field">
+            <label for="bid-deadline">Bid submission deadline</label>
+            <input id="bid-deadline" type="date" name="bid_deadline">
+          </div>
+          <div class="bid-field">
+          <label for="referral-source">How did you find us?</label>
           <select id="referral-source" name="referral_source">
             <option value="">Select…</option>
             <option>Google search</option>
@@ -295,20 +285,29 @@
           </select>
           <span class="bid-hint">Helps us understand which channels actually reach our buyers.</span>
         </div>
+        </div>
 
         <div class="bid-field">
-          <label for="additional-details">Additional details, specific requirements, or context</label>
-          <textarea id="additional-details" name="additional_details" placeholder="e.g. specific branding needs, on-site charging limitations, prior vendor context, access constraints, multi-venue logistics, sponsorship activations…"></textarea>
+          <label>Required documents from FlexTram <span class="bid-hint">Select what your internal process needs.</span></label>
+          <div class="bid-checkbox-group">
+            <label><input type="checkbox" name="required_docs" value="Certificate of insurance (COI)"> Certificate of insurance (COI)</label>
+            <label><input type="checkbox" name="required_docs" value="W-9"> W-9</label>
+            <label><input type="checkbox" name="required_docs" value="Safety record"> Safety record</label>
+            <label><input type="checkbox" name="required_docs" value="Client references"> Client references</label>
+            <label><input type="checkbox" name="required_docs" value="Past deployment list"> Past deployment list</label>
+          </div>
         </div>
-      </fieldset>
+        </div>
+      </details>
 
       <div class="bid-submit-row">
         <button class="btn-primary bid-submit" type="submit" id="bid-submit" data-submit="Submitting…">Submit Bid Request &rarr;</button>
         <span class="bid-submit-note">We respond within 24 business hours.</span>
       </div>
     </form>
-
-    <a href="/#contact-form" class="sticky-cta" aria-label="Get in Touch">Get in Touch &rarr;</a>
+    <div class="bid-hero" style="margin-top: 2.5rem;">
+      <p class="lead" style="font-size: 1rem;">Need vendor paperwork first? <a href="/procurement-packet">Request the procurement packet</a>. Short on time? <a href="https://calendly.com/jb-flextram/30min" target="_blank" rel="noopener">Book a 30-min call</a>. Just have a question? <a href="/#contact-form">Send us a message</a>. Coverage spans the <a href="/where-we-operate">United States and Canada</a>.</p>
+    </div>
   </main>
 
   <script>
@@ -332,6 +331,20 @@
             gtag('event', 'bid_request_submit', { form_id: 'bid-form' });
           }
         });
+      }
+
+      if (form) {
+        // Form start: first interaction with any field (once per page load)
+        form.addEventListener('focusin', function onStart() {
+          form.removeEventListener('focusin', onStart);
+          if (typeof gtag === 'function') gtag('event', 'bid_request_start', { form_id: 'bid-form' });
+        });
+        // A half-typed date inside the closed section would block sending with
+        // no visible message, so open the section when a field in it is invalid.
+        form.addEventListener('invalid', function(e) {
+          var more = document.getElementById('bid-more');
+          if (more && more.contains(e.target)) more.open = true;
+        }, true);
       }
 
       // CTA click tracking (Calendly, homepage contact-form link)
