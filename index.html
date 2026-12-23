@@ -866,6 +866,7 @@
     .calc-toast-cta--alt{background:transparent;color:#c44323;box-shadow:inset 0 0 0 1.5px #c44323;}
     .calc-toast-cta--alt:hover{color:#fff;background:#c44323;}
     @media (max-width:480px){.calc-toast{right:12px;left:12px;bottom:12px;width:auto;}}
+    @media (max-width:360px){.calc-toast-path{gap:8px;padding-left:16px;padding-right:16px;}.calc-toast-path .calc-toast-cta{padding:9px 11px;font-size:12px;}}
     @media (prefers-reduced-motion:reduce){.calc-toast{transition:opacity .2s ease,visibility .2s ease;transform:none;}}
     /* Footer links on small phones: centred rows that wrap evenly (paper-kit gives them an 85px line-height). */
     @media (max-width:400px){.footer .footer-nav{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px;line-height:44px;padding:12px 12px 0;}.footer .footer-nav a{margin-left:0 !important;}}
@@ -890,23 +891,45 @@
     if (!toast) return;
     var KEY = 'purchaseToastSeen';
     try { if (sessionStorage.getItem(KEY)) return; } catch(e){}
-    var shown = false;
+    var due = false, closed = false, viewed = false;
+    // Never sit on top of the contact form or the bid/call cards under it: stay hidden while
+    // either is on screen, and come back when they aren't. Assume "on screen" until the
+    // observer's first report, so the toast can't flash over the form.
+    var onScreen = [], formInView = 'IntersectionObserver' in window;
     function markSeen(){ try { sessionStorage.setItem(KEY,'1'); } catch(e){} }
-    function show(){
-      if (shown) return; shown = true;
-      toast.classList.add('is-visible');
-      toast.setAttribute('aria-hidden','false');
-      if (typeof gtag === 'function') gtag('event','cta_view',{cta_type:'purchase_or_rental',cta_location:'homepage_scroll_toast'});
-      window.removeEventListener('scroll', onScroll);
+    function update(){
+      var visible = due && !closed && !formInView;
+      toast.classList.toggle('is-visible', visible);
+      toast.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      if (visible && !viewed) {
+        viewed = true;
+        if (typeof gtag === 'function') gtag('event','cta_view',{cta_type:'purchase_or_rental',cta_location:'homepage_scroll_toast'});
+      }
     }
     function dismiss(){
-      toast.classList.remove('is-visible');
-      toast.setAttribute('aria-hidden','true');
+      closed = true;
+      update();
       markSeen();
     }
     function onScroll(){
       var h = document.documentElement.scrollHeight - window.innerHeight;
-      if (h > 0 && (window.scrollY / h) >= 0.5) show();
+      if (h > 0 && (window.scrollY / h) >= 0.5) {
+        due = true;
+        window.removeEventListener('scroll', onScroll);
+        update();
+      }
+    }
+    if (formInView) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var i = onScreen.indexOf(en.target);
+          if (en.isIntersecting && i < 0) onScreen.push(en.target);
+          if (!en.isIntersecting && i >= 0) onScreen.splice(i, 1);
+        });
+        formInView = onScreen.length > 0;
+        update();
+      });
+      document.querySelectorAll('#contact-form, .contact-alt-grid').forEach(function(el){ io.observe(el); });
     }
     toast.querySelector('.calc-toast-close').addEventListener('click', dismiss);
     toast.querySelector('a[href="/purchase-inquiry"]').addEventListener('click', markSeen);
